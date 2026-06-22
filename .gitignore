@@ -1,0 +1,34 @@
+# Node modules
+node_modules/
+QCQualityMobile/node_modules/
+
+# Build artifacts and package outputs
+*.aab
+*.apk
+*.log
+*.backup
+*.tmp
+*.bak
+*.old
+
+# Editor temp files
+Untitled*
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Local project database / temp
+qc.db
+
+# Expo / React Native caches
+.expo/
+android/.gradle/
+android/app/build/
+android/build/
+
+# OS files
+*.lnk
+
+# VS Code
+.vscode/

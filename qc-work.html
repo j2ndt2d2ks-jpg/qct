@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>QC QUALITY</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext x='0' y='14' font-size='16'%3EQ%3C/text%3E%3C/svg%3E"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f0f4f9;--surface:#fff;--blue:#2563eb;--blue-dark:#1d4ed8;
+  --blue-light:#dbeafe;--blue-mid:#93c5fd;--green:#16a34a;--green-light:#dcfce7;
+  --amber:#d97706;--amber-light:#fef3c7;--red:#dc2626;--red-light:#fee2e2;
+  --border:#e2e8f0;--text:#0f172a;--text-2:#475569;--text-3:#94a3b8;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.06);--shadow:0 4px 16px rgba(15,23,42,.08);
+  --shadow-lg:0 12px 40px rgba(15,23,42,.12);--r:14px;--r-sm:10px;--r-lg:20px;
+  --steel:#3b5c8a;--steel-light:#eef3fa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border:none;border-radius:var(--r-sm);font-weight:700;font-size:13px;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn:active{transform:translateY(0);filter:brightness(.97)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.3)}
+.btn-success{background:var(--green);color:#fff}
+.btn-ghost{background:transparent;color:var(--text-2);border:1.5px solid var(--border)}
+.btn-ghost:hover{background:var(--surface);border-color:var(--blue-mid)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-icon{padding:8px;border-radius:var(--r-sm)}
+.field,.select-field{width:100%;padding:8px 11px;border:1.5px solid var(--border);border-radius:var(--r-sm);background:var(--surface);outline:none;transition:.15s;font-size:13px}
+.field:focus,.select-field:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.field-group{display:flex;flex-direction:column;gap:4px}
+.field-group label{font-size:11px;font-weight:700;color:var(--text-2);letter-spacing:.03em;text-transform:uppercase}
+.field-ro{background:#f1f5f9!important;color:var(--text-2)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.col-full{grid-column:1/-1}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#1e40af 100%);position:relative;overflow:hidden}
+.login-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(59,130,246,.18),transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(37,99,235,.14),transparent 50%);pointer-events:none}
+.login-card{width:min(440px,100%);background:rgba(255,255,255,.97);border-radius:24px;padding:36px 32px;box-shadow:0 32px 80px rgba(0,0,0,.35)}
+.login-logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;margin-bottom:20px}
+.login-title{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.login-sub{color:var(--text-2);font-size:13.5px;margin-bottom:24px}
+.login-stack{display:grid;gap:14px}
+.login-hint{margin-top:18px;padding:10px 14px;background:var(--blue-light);border-radius:var(--r-sm);font-size:12.5px;color:#1e40af;text-align:center}
+.alert-box{padding:10px 14px;border-radius:var(--r-sm);font-size:13px;font-weight:600;background:var(--red-light);color:var(--red);border:1px solid #fca5a5;margin-bottom:14px}
+.app{height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.topbar{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:#0f172a;border-bottom:1px solid #1e293b;gap:12px;flex-wrap:wrap;z-index:30}
+.topbar-brand{display:flex;align-items:center;gap:12px}
+.topbar-logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.topbar-name{font-weight:800;font-size:15px;color:#f1f5f9;letter-spacing:-.01em}
+.topbar-sub{font-size:11px;color:#64748b;margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.status-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;font-size:12px;color:#94a3b8}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;flex-shrink:0}
+.context-bar{flex-shrink:0;background:#1e293b;border-bottom:1px solid #334155;padding:10px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ctx-step{display:flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:999px;font-size:12px;color:#94a3b8;cursor:pointer;transition:.15s}
+.ctx-step:hover{background:rgba(255,255,255,.1)}
+.ctx-step.filled{background:rgba(37,99,235,.25);border-color:rgba(37,99,235,.5);color:#93c5fd}
+.ctx-sep{color:#334155;font-size:16px;user-select:none}
+.ctx-clear{margin-left:auto;font-size:11px;color:#64748b;cursor:pointer;padding:4px 10px;border-radius:999px;border:1px solid #334155;background:transparent;transition:.15s}
+.ctx-clear:hover{border-color:#475569;color:#94a3b8}
+.body{flex:1;display:flex;overflow:hidden;min-height:0}
+.sidebar{width:240px;flex-shrink:0;background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.sidebar-head{padding:12px 14px;background:#f8fafc;border-bottom:1px solid var(--border)}
+.sidebar-head-title{font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.sidebar-scroll{flex:1;overflow-y:auto;padding:8px}
+.nav-group{margin-bottom:4px}
+.nav-item{width:100%;text-align:left;border:none;background:transparent;padding:8px 11px;border-radius:var(--r-sm);font-size:13px;font-weight:600;color:var(--text-2);cursor:pointer;transition:.15s;display:flex;align-items:center;gap:8px}
+.nav-item:hover{background:var(--bg);color:var(--text)}
+.nav-item.active{background:var(--blue-light);color:var(--blue)}
+.nav-sub{margin-top:2px;padding-left:18px}
+.nav-sub-item{width:100%;text-align:left;border:none;background:transparent;padding:6px 10px;border-radius:var(--r-sm);font-size:12px;font-weight:600;color:var(--text-3);cursor:pointer;transition:.15s;display:flex;align-items:center;gap:6px}
+.nav-sub-item:hover{color:var(--text-2);background:var(--bg)}
+.nav-sub-item.active{color:var(--blue);background:var(--blue-light)}
+.nav-sub-item::before{content:'·';opacity:.5}
+.main{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow-sm)}
+.stat-num{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.stat-label{font-size:11px;color:var(--text-3);margin-top:4px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.wizard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow)}
+.wizard-header{padding:14px 18px;background:linear-gradient(135deg,#f8fafc,#f1f5f9);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.wizard-steps{display:flex;align-items:center;gap:0}
+.wstep{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;color:var(--text-3);transition:.15s}
+.wstep.done{color:var(--green)}
+.wstep.current{background:var(--blue);color:#fff}
+.wstep-num{width:20px;height:20px;border-radius:50%;background:currentColor;display:grid;place-items:center;font-size:10px;font-weight:800}
+.wstep.done .wstep-num{background:var(--green)}
+.wstep.current .wstep-num{background:rgba(255,255,255,.25);color:#fff}
+.wstep-num span{color:#fff}
+.w-sep{height:1px;width:16px;background:var(--border)}
+.wizard-body{padding:18px}
+.wizard-footer{padding:12px 18px;background:#f8fafc;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+.section-title{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.section-sub{font-size:12px;color:var(--text-2);margin-top:2px}
+.form-section-title{font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.table-card{box-shadow:var(--shadow);border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border)}
+.table-toolbar{padding:12px 14px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.search-wrap{position:relative;flex:1;min-width:180px}
+.search-wrap input{padding-left:32px}
+.search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-3);font-size:13px}
+.table-scroll{overflow-x:auto;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:960px}
+thead th{padding:9px 11px;font-size:10.5px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;background:#f8fafc;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--border);transition:.15s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:#f8fafc}
+tbody td{padding:9px 11px;color:var(--text)}
+tbody td.mono{font-family:'DM Mono',monospace;font-size:11.5px}
+.table-footer{padding:9px 14px;background:#f8fafc;border-top:1px solid var(--border);font-size:12px;color:var(--text-3)}
+.empty-state{padding:40px 24px;text-align:center;color:var(--text-3)}
+.empty-state .empty-icon{font-size:36px;margin-bottom:10px}
+.empty-state p{font-size:12.5px;margin-top:4px}
+.badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.badge-blue{background:var(--blue-light);color:var(--blue)}
+.badge-green{background:var(--green-light);color:var(--green)}
+.badge-amber{background:var(--amber-light);color:var(--amber)}
+.badge-red{background:var(--red-light);color:var(--red)}
+#toastContainer{position:fixed;bottom:24px;right:24px;z-index:200;display:flex;flex-direction:column;gap:8px}
+.toast{padding:11px 15px;border-radius:var(--r-sm);font-size:13px;font-weight:600;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px;animation:slideIn .25s ease;min-width:220px;max-width:320px}
+.toast-success{background:#fff;border-left:4px solid var(--green);color:var(--text)}
+.toast-error{background:#fff;border-left:4px solid var(--red);color:var(--text)}
+.toast-info{background:#fff;border-left:4px solid var(--blue);color:var(--text)}
+@keyframes slideIn{from{transform:translateX(40px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:100;display:grid;place-items:center;padding:16px}
+.modal{background:var(--surface);border-radius:var(--r-lg);padding:0;width:min(820px,100%);box-shadow:var(--shadow-lg);max-height:95vh;overflow:hidden;display:flex;flex-direction:column}
+.modal-head{padding:18px 22px 14px;border-bottom:1px solid var(--border);flex-shrink:0}
+.modal-title{font-size:17px;font-weight:800;margin-bottom:2px}
+.modal-sub{font-size:12.5px;color:var(--text-2)}
+.modal-body{flex:1;overflow-y:auto;padding:18px 22px}
+.modal-foot{padding:12px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;flex-shrink:0;background:#f8fafc}
+.tab-bar{display:flex;gap:2px;border-bottom:2px solid var(--border);margin-bottom:16px}
+.tab{padding:8px 16px;border:none;background:transparent;font-size:13px;font-weight:700;color:var(--text-3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.15s;display:flex;align-items:center;gap:6px}
+.tab:hover{color:var(--text-2)}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.qc-section{border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden;margin-bottom:14px}
+.qc-section-head{background:var(--steel);color:#fff;padding:8px 14px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;justify-content:space-between}
+.qc-section-body{padding:12px 14px;background:#fff}
+.qc-section-body.blue-tint{background:#f0f6ff}
+.qc-section-body.green-tint{background:#f0fdf4}
+.qc-section-body.amber-tint{background:#fffbeb}
+.qc-section-body.red-tint{background:#fff5f5}
+.med-label{font-size:11px;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:.03em}
+.med-unit{font-size:10px;color:var(--text-3);font-weight:600}
+.med-prom-label{font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;text-align:right}
+.med-prom-val{background:#f1f5f9;border:1px solid var(--border);border-radius:var(--r-sm);padding:7px 10px;font-size:12px;font-weight:700;color:var(--blue);text-align:center}
+.cal-pct{background:#fff3cd;border:1px solid #fbbf24;border-radius:var(--r-sm);padding:6px 8px;font-size:12px;font-weight:800;color:#92400e;text-align:center}
+.cal-pct.rechazo{background:var(--red-light)!important;border-color:var(--red)!important;color:var(--red)!important;animation:pulse .8s infinite alternate}
+@keyframes pulse{from{opacity:1}to{opacity:.6}}
+.toggle-group{display:flex;gap:4px;flex-wrap:wrap}
+.toggle-btn{padding:6px 12px;border:2px solid var(--border);border-radius:var(--r-sm);font-size:12px;font-weight:700;cursor:pointer;background:#fff;color:var(--text-2);transition:.12s}
+.toggle-btn:hover{border-color:var(--blue-mid)}
+.toggle-btn.active-green{background:var(--green);border-color:var(--green);color:#fff}
+.toggle-btn.active-amber{background:var(--amber);border-color:var(--amber);color:#fff}
+.toggle-btn.active-red{background:var(--red);border-color:var(--red);color:#fff}
+.nota-btn{width:36px;height:36px;border:2px solid var(--border);border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;background:#fff;color:var(--text-2);transition:.12s;display:grid;place-items:center}
+.nota-btn:hover{border-color:var(--blue-mid);color:var(--blue)}
+.nota-btn.sel-1,.nota-btn.sel-2,.nota-btn.sel-3{background:var(--blue);border-color:var(--blue);color:#fff}
+.nota-btn.sel-4{background:var(--red);border-color:var(--red);color:#fff}
+.nota-btn.sel-X{background:var(--red);border-color:var(--red);color:#fff}
+.export-menu{position:relative;display:inline-block}
+.export-dropdown{position:absolute;right:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow-lg);min-width:170px;z-index:10;overflow:hidden}
+.export-option{width:100%;text-align:left;border:none;background:transparent;padding:9px 13px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;transition:.12s;color:var(--text-2)}
+.export-option:hover{background:var(--bg);color:var(--text)}
+.muestra-item{background:#f8fafc;border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;cursor:pointer;transition:.15s}
+.muestra-item:hover{border-color:var(--blue-mid);background:var(--blue-light)}
+.muestra-item.rechazada{border-color:var(--red)!important;background:var(--red-light)!important}
+.rechazo-banner{background:var(--red);color:#fff;border-radius:var(--r-sm);padding:10px 14px;font-weight:800;font-size:13px;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.nota-auto-info{background:var(--blue-light);border:1px solid var(--blue-mid);border-radius:var(--r-sm);padding:8px 12px;font-size:12px;color:#1e40af;font-weight:600;margin-top:8px}
+/* Defecto row con foto */
+.def-row-wrap{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.def-foto-btn{width:32px;height:32px;border:1.5px dashed var(--border);border-radius:6px;background:#f8fafc;display:grid;place-items:center;cursor:pointer;font-size:14px;flex-shrink:0;transition:.12s}
+.def-foto-btn:hover{border-color:var(--blue);background:var(--blue-light)}
+.def-foto-btn.has-foto{border-color:var(--green);background:var(--green-light)}
+/* ── INFORME ── */
+.informe-wrap{font-family:'DM Sans',sans-serif;color:#0f172a;max-width:860px;margin:0 auto}
+.informe-header{background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff;border-radius:var(--r);padding:20px 24px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.informe-logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;flex-shrink:0}
+.informe-title{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.informe-sub{font-size:11.5px;color:#94a3b8;margin-top:2px}
+.informe-meta{font-size:11px;color:#94a3b8;text-align:right}
+.informe-section{border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden;margin-bottom:14px}
+.informe-section-head{background:var(--steel);color:#fff;padding:8px 14px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.informe-section-body{padding:12px 14px;background:#fff}
+.informe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden}
+.informe-kv{padding:9px 12px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.informe-kv:nth-child(3n){border-right:none}
+.informe-kv:nth-last-child(-n+3){border-bottom:none}
+.informe-kv-label{font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.informe-kv-val{font-size:13px;font-weight:700;color:var(--text)}
+.informe-muestra-card{border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden;margin-bottom:10px}
+.informe-muestra-head{padding:8px 14px;display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border-bottom:1px solid var(--border)}
+.informe-muestra-title{font-size:13px;font-weight:800}
+.informe-muestra-body{padding:12px 14px}
+.informe-nota-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.informe-nota{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:16px;font-weight:800;flex-shrink:0}
+.informe-nota-1,.informe-nota-2{background:var(--green-light);color:var(--green)}
+.informe-nota-3{background:var(--amber-light);color:var(--amber)}
+.informe-nota-4{background:var(--red-light);color:var(--red)}
+.informe-nota-A,.informe-nota-B{background:var(--blue-light);color:var(--blue)}
+.informe-nota-C{background:var(--amber-light);color:var(--amber)}
+.informe-nota-X{background:var(--red-light);color:var(--red)}
+.informe-nota-na{background:#f1f5f9;color:var(--text-3)}
+.informe-defect-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
+.informe-defect-table th{padding:5px 8px;background:#f8fafc;border:1px solid var(--border);font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase}
+.informe-defect-table td{padding:5px 8px;border:1px solid var(--border);color:var(--text)}
+.informe-defect-table tr:nth-child(even) td{background:#fafafa}
+.informe-resumen-notas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.informe-resumen-nota-card{border-radius:var(--r-sm);padding:14px;text-align:center}
+.informe-resumen-nota-card.cal{background:var(--blue-light)}
+.informe-resumen-nota-card.cond{background:var(--green-light)}
+.informe-resumen-nota-card.gen{background:#f3f4f6}
+.informe-resumen-nota-card .nota-big{font-size:36px;font-weight:800;line-height:1}
+.informe-resumen-nota-card .nota-lbl{font-size:11px;font-weight:700;margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
+.informe-resultado{border-radius:var(--r-sm);padding:12px 16px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.informe-resultado.ok{background:var(--green-light);color:var(--green)}
+.informe-resultado.obs{background:var(--amber-light);color:var(--amber)}
+.informe-resultado.rej{background:var(--red-light);color:var(--red)}
+@media print{
+  .overlay,.modal-head,.modal-foot,.tab-bar{display:none!important}
+  .modal-body{padding:0!important}
+  .informe-wrap{max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">QC</div>
+    <h1 class="login-title">QC QUALITY</h1>
+    <p class="login-sub">Sistema de control de calidad para inspecciones de fruta fresca.</p>
+    <div id="loginError" class="alert-box hidden">⚠ Usuario o contraseña incorrectos.</div>
+    <div class="login-stack">
+      <div class="field-group"><label>Usuario</label><input class="field" id="username" placeholder="admin"/></div>
+      <div class="field-group"><label>Contraseña</label><input class="field" id="password" type="password" placeholder="••••••"/></div>
+      <button class="btn btn-primary" id="loginBtn" style="width:100%;padding:12px;font-size:15px">Ingresar al sistema</button>
+    </div>
+    <div class="login-hint">Acceso demo: <strong>admin</strong> / <strong>1234</strong></div>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="appView" class="app hidden">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-logo">QC</div>
+      <div><div class="topbar-name">QC QUALITY</div><div class="topbar-sub">Sistema de inspecciones de fruta</div></div>
+    </div>
+    <div class="topbar-right">
+      <div class="status-badge"><div class="status-dot"></div><span id="statusBadge">Offline local</span></div>
+      <button class="btn btn-ghost btn-sm" onclick="openConfigModal()" style="color:#94a3b8;border-color:#334155">⚙️ Config</button>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn" style="color:#94a3b8;border-color:#334155">Salir</button>
+    </div>
+  </header>
+  <div class="context-bar">
+    <div class="ctx-step" id="ctxZone" onclick="goToStep(1)"><span>📍</span><span id="ctxZoneLabel">Zona</span></div>
+    <div class="ctx-sep">›</div>
+    <div class="ctx-step" id="ctxProd" onclick="goToStep(2)"><span>🏭</span><span id="ctxProdLabel">Productor</span></div>
+    <div class="ctx-sep">›</div>
+    <div class="ctx-step" id="ctxModule"><span>📋</span><span id="ctxModuleLabel">Módulo</span></div>
+    <button class="ctx-clear" onclick="clearContext()">Limpiar selección</button>
+  </div>
+  <div class="body">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="sidebar-head-title">Módulos de Fruta</div>
+        <select class="select-field" id="sideZoneSelect" style="margin-bottom:7px"><option value="">Selecciona zona...</option></select>
+        <select class="select-field" id="sideProdSelect"><option value="">Selecciona productor...</option></select>
+      </div>
+      <div class="sidebar-scroll"><div id="sideMenuTree"></div></div>
+    </aside>
+    <main class="main" id="mainArea">
+      <div class="stats-bar">
+        <div class="stat-card"><div class="stat-num" id="statRecords">0</div><div class="stat-label">Registros totales</div></div>
+        <div class="stat-card"><div class="stat-num" id="statZones">3</div><div class="stat-label">Zonas activas</div></div>
+        <div class="stat-card"><div class="stat-num" id="statProducers">4</div><div class="stat-label">Productores</div></div>
+        <div class="stat-card"><div class="stat-num" id="statSession">0</div><div class="stat-label">Esta sesión</div></div>
+      </div>
+      <div class="wizard" id="wizardSection">
+        <div class="wizard-header">
+          <div><div class="section-title">Configurar inspección</div><div class="section-sub">Selecciona zona, productor y módulo</div></div>
+          <div class="wizard-steps">
+            <div class="wstep" id="wstep1"><div class="wstep-num"><span>1</span></div><span>Zona</span></div>
+            <div class="w-sep"></div>
+            <div class="wstep" id="wstep2"><div class="wstep-num"><span>2</span></div><span>Productor</span></div>
+            <div class="w-sep"></div>
+            <div class="wstep" id="wstep3"><div class="wstep-num"><span>3</span></div><span>Módulo</span></div>
+          </div>
+        </div>
+        <div class="wizard-body">
+          <div id="wPage1"><div class="form-section-title">Selecciona la zona operativa</div><div class="grid-3" id="zoneButtons"></div></div>
+          <div id="wPage2" class="hidden"><div class="form-section-title">Selecciona el productor</div><div class="grid-3" id="producerButtons"></div></div>
+          <div id="wPage3" class="hidden"><div class="form-section-title">Selecciona el módulo de fruta</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px" id="moduleButtons"></div></div>
+        </div>
+        <div class="wizard-footer"><button class="btn btn-ghost btn-sm" id="wBackBtn" onclick="wizardBack()" style="display:none">← Atrás</button></div>
+      </div>
+      <div class="table-card hidden" id="tableSection">
+        <div class="table-toolbar">
+          <div class="section-title" id="tableTitle">Registros</div>
+          <div class="search-wrap"><span class="search-icon">🔍</span><input class="field" id="searchInput" placeholder="Buscar..."/></div>
+          <div class="export-menu">
+            <button class="btn btn-ghost btn-sm" id="exportToggle">⬇ Exportar ▾</button>
+            <div class="export-dropdown hidden" id="exportDropdown">
+              <button class="export-option" onclick="exportJSON()">📄 JSON backup</button>
+              <button class="export-option" onclick="importJSON()">📥 Importar JSON</button>
+              <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="doImportJSON(event)"/>
+              <button class="export-option" onclick="exportCSV()">📊 CSV</button>
+              <button class="export-option" onclick="exportTXT()">📝 TXT</button>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="showFormModal()">+ Nueva inspección</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr>
+              <th>Fecha</th><th>Variedad</th><th>Exportador</th><th>Lote</th>
+              <th>Embalaje</th><th>Calibre</th><th>Muestras</th>
+              <th>N.Cal</th><th>N.Cond</th><th>N.Gen</th>
+              <th>Estado</th><th></th>
+            </tr></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+        <div class="table-footer" id="tableFooter">Sin registros</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- MODAL PRINCIPAL -->
+<div class="overlay hidden" id="formModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">Nueva inspección</div>
+      <div class="modal-sub" id="modalSub">Completa la información del lote y agrega muestras</div>
+    </div>
+    <div class="modal-body">
+      <div class="tab-bar">
+        <button class="tab active" id="tabInfoBtn" onclick="switchMainTab('info')">📋 Información</button>
+        <button class="tab" id="tabMueBtn" onclick="switchMainTab('muestras')">🔬 Muestras <span id="mueCount" style="background:var(--blue);color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;margin-left:4px">0</span></button>
+        <button class="tab" id="tabInformeBtn" onclick="switchMainTab('informe')">📄 Informe</button>
+      </div>
+      <div id="tabInfo">
+        <input type="hidden" id="recordId"/>
+        <div class="qc-section">
+          <div class="qc-section-head">📋 Descripción</div>
+          <div class="qc-section-body">
+            <div class="grid-2" style="margin-bottom:10px">
+              <div class="field-group"><label>Exportador</label>
+                <select class="field select-field" id="exportador">
+                  <option value="">-- sel exportador --</option>
+                  <option>Exser</option><option>Unifrutti</option><option>Del Monte</option><option>Subsole</option><option>Otro</option>
+                </select>
+              </div>
+              <div class="field-group"><label>Lote / Ref.Prod</label><input class="field" id="lote" placeholder="Ref.Prod"/></div>
+            </div>
+            <div class="grid-3" style="margin-bottom:10px">
+              <div class="field-group"><label>Variedad *</label>
+                <select class="field select-field" id="variedad">
+                  <option value="">-- sel variedad --</option>
+                  <option>ARRA 15 - ARRA SWEETIES</option><option>ARRA 19 - ARRA PASSION GLOW</option><option>ARRA 29 - ARRA PASSION FIRE</option>
+                  <option>Sheegene 2</option><option>Sheegene 20</option><option>IFG TEN</option><option>IFG THREE</option><option>IFG NINE</option>
+                  <option>Sugrafourteen</option><option>Sugrathirtyeight</option><option>Crimson</option><option>Red Globe</option>
+                  <option>Thompson Seedless</option><option>Otra</option>
+                </select>
+              </div>
+              <div class="field-group"><label>Calibre</label>
+                <select class="field select-field" id="cali">
+                  <option value="">-- sel cali --</option>
+                  <option>M</option><option>L</option><option>XL</option><option>XXL</option>
+                </select>
+              </div>
+              <div class="field-group"><label>Tipo Inspección</label>
+                <select class="field select-field" id="tipoInsp">
+                  <option>Proceso Packing</option><option>Recepción</option><option>Pre-Cosecha</option><option>Despacho</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-3" style="margin-bottom:10px">
+              <div class="field-group"><label>Embalaje</label>
+                <select class="field select-field" id="emba">
+                  <option value="">-- sel embalaje --</option>
+                  <option>DD8EAG</option><option>Caja 8.2kg</option><option>Caja 4.5kg</option><option>Granel</option>
+                </select>
+              </div>
+              <div class="field-group"><label>Etiqueta</label>
+                <select class="field select-field" id="etiq">
+                  <option value="">-- sel etiqueta --</option>
+                  <option>Exser</option><option>Unifrutti</option><option>Del Monte</option><option>Sin etiqueta</option>
+                </select>
+              </div>
+              <div class="field-group"><label>Tolerancia</label>
+                <select class="field select-field" id="tolerancia">
+                  <option value="">-- sel tolerancia --</option>
+                  <option>Premium</option><option>Estándar</option><option>Laxa</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-4" style="margin-bottom:10px">
+              <div class="field-group"><label>Packing</label><input class="field" id="packing" placeholder="Packing"/></div>
+              <div class="field-group"><label>Proceso/Turno</label><input class="field" id="turno" placeholder="Proc/Turno"/></div>
+              <div class="field-group"><label>Cajas Lote</label><input class="field" id="cajas" type="number" placeholder="Boxes" min="0"/></div>
+              <div class="field-group"><label>Fecha Pack/Recep</label><input class="field" id="fechaInput" type="date"/></div>
+            </div>
+            <div class="grid-4">
+              <div class="field-group"><label>Peso Neto Rotulado (gr)</label><input class="field field-ro" id="pesoRotulado" type="number" placeholder="8200" readonly/></div>
+              <div class="field-group"><label>Peso Neto Mínimo (gr)</label><input class="field field-ro" id="pesoMinimo" type="number" placeholder="8364" readonly/></div>
+              <div class="field-group"><label>Diám Mín (mm)</label><input class="field field-ro" id="diamMin" type="number" step="0.1" placeholder="17.5" readonly/></div>
+              <div class="field-group"><label>Diám Máx (mm)</label><input class="field field-ro" id="diamMax" type="number" step="0.1" placeholder="18.9" readonly/></div>
+            </div>
+          </div>
+        </div>
+        <div class="qc-section">
+          <div class="qc-section-head">💬 Comentario y Resultado</div>
+          <div class="qc-section-body">
+            <div class="grid-2" style="margin-bottom:10px">
+              <div class="field-group"><label>Estado Lote</label>
+                <select class="field select-field" id="estadoLote">
+                  <option value="transcurso">En Transcurso</option><option value="terminado">Terminado</option>
+                </select>
+              </div>
+              <div class="field-group"><label>Resultado Lote</label>
+                <select class="field select-field" id="estado">
+                  <option value="ok">Aprobado</option><option value="obs">Con Observación</option><option value="rej">Rechazado</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group"><label>Comentario</label><textarea class="field" id="comentario" rows="2" placeholder="Comentario del lote..."></textarea></div>
+          </div>
+        </div>
+        <div class="qc-section">
+          <div class="qc-section-head">📝 Notas &amp; Resumen <span style="font-size:10px;opacity:.8;font-weight:400">(calculado automáticamente desde muestras)</span></div>
+          <div class="qc-section-body">
+            <div class="grid-3" style="margin-bottom:10px">
+              <div class="field-group"><label>Calidad (promedio)</label><input class="field field-ro" id="notaCalidad" placeholder="—" readonly/></div>
+              <div class="field-group"><label>Condición (promedio)</label><input class="field field-ro" id="notaCondicion" placeholder="—" readonly/></div>
+              <div class="field-group"><label>General</label><input class="field field-ro" id="notaGeneral" placeholder="—" readonly/></div>
+            </div>
+            <div class="field-group"><label>Resumen Defectos</label><textarea class="field" id="resumenDefectos" rows="2" placeholder="Resumen de defectos encontrados..."></textarea></div>
+          </div>
+        </div>
+        <div class="qc-section">
+          <div class="qc-section-head">🌡 Referencias &amp; Temperatura</div>
+          <div class="qc-section-body">
+            <div class="grid-3">
+              <div class="field-group"><label># REF Exportador</label><input class="field" id="refExportador" placeholder="# REF"/></div>
+              <div class="field-group"><label>Temperatura (°C)</label><input class="field" id="temperatura" type="number" step="0.1" placeholder="Temp"/></div>
+              <div class="field-group"><label>Termo #</label><input class="field" id="termoId" placeholder="Id #"/></div>
+            </div>
+          </div>
+        </div>
+        <div class="qc-section">
+          <div class="qc-section-head">👤 Inspección</div>
+          <div class="qc-section-body">
+            <div class="grid-3">
+              <div class="field-group"><label>Inspector Responsable</label>
+                <select class="field select-field" id="inspector">
+                  <option value="">-- inspector --</option>
+                  <option>Admin QC</option><option>Inspector 1</option><option>Inspector 2</option>
+                </select>
+              </div>
+              <div class="field-group"><label>Grupo QC Boralo</label><input class="field" id="grupoQC" value="1" type="number" min="1"/></div>
+              <div class="field-group"><label>Estado Publicación</label>
+                <select class="field select-field" id="estadoPub">
+                  <option>Espera</option><option>Publicado</option><option>Borrador</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /tabInfo -->
+
+      <div id="tabMuestras" class="hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div style="font-size:13px;color:var(--text-2)">Muestras registradas para este lote</div>
+          <button class="btn btn-primary btn-sm" onclick="openMuestraModal()">+ Agregar muestra</button>
+        </div>
+        <div id="muestrasList">
+          <div class="empty-state" style="padding:24px"><div class="empty-icon">🔬</div><strong>Sin muestras</strong><p>Agrega la primera muestra con el botón de arriba</p></div>
+        </div>
+      </div>
+
+      <!-- TAB INFORME -->
+      <div id="tabInforme" class="hidden">
+        <div id="informeContent"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-ghost" onclick="closeFormModal()">Cancelar</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="printInformeBtn" onclick="printInforme()" style="display:none">🖨️ Imprimir</button>
+      <button type="button" class="btn btn-primary" id="saveBtn" onclick="saveRecord()">💾 Guardar inspección</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL MUESTRA -->
+<div class="overlay hidden" id="muestraModal">
+  <div class="modal" style="max-width:860px">
+    <div class="modal-head">
+      <div class="modal-title">Muestra</div>
+      <div class="modal-sub">2 cajas por muestra — ingresa los datos para Caja A y Caja B</div>
+    </div>
+    <div class="modal-body">
+      <div class="tab-bar" style="margin-bottom:14px">
+        <button class="tab active" id="mTabDatosBtn" onclick="switchMueTab('datos')">📊 Datos</button>
+        <button class="tab" id="mTabCheckBtn" onclick="switchMueTab('check')">✅ Check List</button>
+        <button class="tab" id="mTabPesoBtn" onclick="switchMueTab('peso')">⚖️ Control Peso</button>
+        <button class="tab" id="mTabComercialBtn" onclick="switchMueTab('comercial')">🍎 Fruta Comercial</button>
+      </div>
+
+      <!-- TAB DATOS -->
+      <div id="mTabDatos">
+        <!-- BANNER RECHAZO -->
+        <div id="rechazoMuestraBanner" class="rechazo-banner hidden">⛔ CAUSAL DE RECHAZO — Pudrición/Penicillium detectado. Nota automática: 4</div>
+
+        <!-- INFO PALLET -->
+        <div class="qc-section">
+          <div class="qc-section-head">📦 Información Pallet / Muestra</div>
+          <div class="qc-section-body">
+            <div class="grid-5">
+              <div class="field-group"><label>Pallet #</label><input class="field" id="mPallet" placeholder="Pallet"/></div>
+              <div class="field-group"><label>Fecha Emb</label><input class="field" id="mFechaEmb" type="date"/></div>
+              <div class="field-group"><label>Cajas Pallet</label><input class="field" id="mCajasPallet" type="number" min="0"/></div>
+              <div class="field-group"><label>Calibre</label>
+                <select class="field select-field" id="mCalibre">
+                  <option value="">-- cal --</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+                </select>
+              </div>
+              <div class="field-group"><label>Hora</label><input class="field" id="mHora1" placeholder="hh:mm"/></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRAZABILIDAD -->
+        <div class="qc-section">
+          <div class="qc-section-head">🔢 Trazabilidad</div>
+          <div class="qc-section-body">
+            <div class="grid-4">
+              <div class="field-group"><label># PLU</label><div style="display:flex;gap:4px"><input class="field" id="mPlu1" placeholder="PLU 1"/><input class="field" id="mPlu2" placeholder="PLU 2"/></div></div>
+              <div class="field-group"><label># Línea</label><div style="display:flex;gap:4px"><input class="field" id="mLinea1"/><input class="field" id="mLinea2"/></div></div>
+              <div class="field-group"><label># Embaladora</label><div style="display:flex;gap:4px"><input class="field" id="mEmb1"/><input class="field" id="mEmb2"/></div></div>
+              <div class="field-group"><label># Seleccionadora</label><div style="display:flex;gap:4px"><input class="field" id="mSel1"/><input class="field" id="mSel2"/></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MEDICIONES CALIFICADAS — ahora en tab Datos -->
+        <div class="qc-section">
+          <div class="qc-section-head">📏 Mediciones Calificadas</div>
+          <div class="qc-section-body">
+            <div style="display:grid;grid-template-columns:140px 1fr 1fr 60px 80px;gap:6px;margin-bottom:6px;font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;align-items:center">
+              <span></span><span style="text-align:center">Caja A</span><span style="text-align:center">Caja B</span><span></span><span style="text-align:center">Promedio</span>
+            </div>
+            <div id="medCalRows"></div>
+          </div>
+        </div>
+
+        <!-- MEDICIONES DE MUESTRA -->
+        <div class="qc-section">
+          <div class="qc-section-head">⚖️ Mediciones de la Muestra (2 cajas)</div>
+          <div class="qc-section-body">
+            <div style="display:grid;grid-template-columns:140px 1fr 1fr 60px 80px;gap:6px;margin-bottom:6px;font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;align-items:center">
+              <span></span><span style="text-align:center">Caja A</span><span style="text-align:center">Caja B</span><span></span><span style="text-align:center">Promedio</span>
+            </div>
+            <div id="medRows"></div>
+          </div>
+        </div>
+
+        <!-- FOTOS -->
+        <div class="qc-section">
+          <div class="qc-section-head">📷 Evidencia Fotográfica</div>
+          <div class="qc-section-body">
+            <div class="grid-5" id="fotosMuestraGrid">
+              <!-- generado por renderFotosMuestra() -->
+            </div>
+            <input type="file" id="fotoMuestraInput" accept="image/*" style="display:none" onchange="onFotoMuestraChange(event)"/>
+          </div>
+        </div>
+
+        <!-- CALIDAD — GRAMOS, 2 cajas, % = defecto*100/peso_caja -->
+        <div class="qc-section">
+          <div class="qc-section-head">🍇 Calidad — Defectos Racimos (gramos)</div>
+          <div class="qc-section-body blue-tint">
+            <div style="font-size:10px;color:var(--blue);font-weight:700;margin-bottom:6px">Fórmula %: (gramos_defecto × 100) ÷ peso_caja</div>
+            <div style="display:grid;grid-template-columns:150px 1fr 1fr 90px 32px;gap:6px;margin-bottom:6px;font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase">
+              <span>Defecto</span><span style="text-align:center">Caja A (gr)</span><span style="text-align:center">Caja B (gr)</span><span style="text-align:center">Prom %</span><span></span>
+            </div>
+            <div id="calRows"></div>
+            <div style="display:grid;grid-template-columns:150px 1fr 1fr 90px 32px;gap:6px;margin-top:8px;border-top:1px solid var(--border);padding-top:8px">
+              <span style="font-size:11px;font-weight:800;color:var(--text-2)">TOT DEF RACIMOS</span>
+              <div class="med-prom-val" id="totDefR1">0</div>
+              <div class="med-prom-val" id="totDefR2">0</div>
+              <div class="cal-pct" id="totDefRProm">0%</div>
+              <div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONDICIÓN BAYAS — UNIDADES, % = (unidades * pesoBaya * 100) / peso_caja -->
+        <div class="qc-section">
+          <div class="qc-section-head">🍒 Condición — Bayas (unidades)</div>
+          <div class="qc-section-body amber-tint">
+            <div style="font-size:10px;color:var(--amber);font-weight:700;margin-bottom:6px">Fórmula %: (unidades × peso_baya × 100) ÷ peso_caja</div>
+            <div style="display:grid;grid-template-columns:150px 1fr 1fr 90px 32px;gap:6px;margin-bottom:6px;font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase">
+              <span>Defecto</span><span style="text-align:center">Caja A (u)</span><span style="text-align:center">Caja B (u)</span><span style="text-align:center">Prom %</span><span></span>
+            </div>
+            <div id="condBayasRows"></div>
+            <div style="display:grid;grid-template-columns:150px 1fr 1fr 90px 32px;gap:6px;margin-top:8px;border-top:1px solid var(--border);padding-top:8px">
+              <span style="font-size:11px;font-weight:800;color:var(--text-2)">COND. BAYAS TOTAL</span>
+              <div></div><div></div>
+              <div class="cal-pct" id="totCondBayasProm">0%</div>
+              <div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONDICIÓN RACIMOS — GRAMOS, % = (peso_defecto * 100) / peso_baya -->
+        <div class="qc-section">
+          <div class="qc-section-head">🌿 Condición — Racimos (gramos)</div>
+          <div class="qc-section-body green-tint">
+            <div style="font-size:10px;color:var(--green);font-weight:700;margin-bottom:6px">Fórmula %: (peso_defecto × 100) ÷ peso_baya</div>
+            <div style="display:grid;grid-template-columns:150px 1fr 1fr 90px 32px;gap:6px;margin-bottom:6px;font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase">
+              <span>Defecto</span><span style="text-align:center">Caja A (gr)</span><span style="text-align:center">Caja B (gr)</span><span style="text-align:center">Prom %</span><span></span>
+            </div>
+            <div id="condRacimosRows"></div>
+            <div style="display:grid;grid-template-columns:150px 1fr 1fr 90px 32px;gap:6px;margin-top:8px;border-top:1px solid var(--border);padding-top:8px">
+              <span style="font-size:11px;font-weight:800;color:var(--text-2)">COND. RACIMOS TOTAL</span>
+              <div></div><div></div>
+              <div class="cal-pct" id="totCondRacimosProm">0%</div>
+              <div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PUDRICIÓN — UNIDADES, CAUSAL DE RECHAZO -->
+        <div class="qc-section">
+          <div class="qc-section-head" style="background:#991b1b">⛔ Pudrición (unidades) — Causal de Rechazo Automático</div>
+          <div class="qc-section-body red-tint">
+            <div style="font-size:11px;color:var(--red);font-weight:700;margin-bottom:8px">⚠ Cualquier valor &gt; 0 genera RECHAZO AUTOMÁTICO con Nota 4</div>
+            <div style="display:grid;grid-template-columns:150px 1fr 1fr 90px 32px;gap:6px;margin-bottom:6px;font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase">
+              <span>Defecto</span><span style="text-align:center">Caja A (u)</span><span style="text-align:center">Caja B (u)</span><span style="text-align:center">Total</span><span></span>
+            </div>
+            <!-- Pudrición Ácida / Botrytis -->
+            <div style="display:grid;grid-template-columns:150px 1fr 1fr 90px 32px;gap:6px;align-items:center;margin-bottom:5px">
+              <span style="font-size:11px;font-weight:700;color:var(--red)">Pudric. Ácida/Botrytis</span>
+              <input class="field" style="border-color:#fca5a5" id="pudricionAcida1" type="number" step="1" min="0" placeholder="u" oninput="recalcAll()"/>
+              <input class="field" style="border-color:#fca5a5" id="pudricionAcida2" type="number" step="1" min="0" placeholder="u" oninput="recalcAll()"/>
+              <div class="cal-pct rechazo" id="pudAcidaTot">0 u</div>
+              <div class="def-foto-btn" id="fotoPudAcida" onclick="triggerDefFoto('pudAcida')" title="Foto">📷</div>
+            </div>
+            <!-- Piel Suelta / Penicillium -->
+            <div style="display:grid;grid-template-columns:150px 1fr 1fr 90px 32px;gap:6px;align-items:center;margin-bottom:5px">
+              <span style="font-size:11px;font-weight:700;color:var(--red)">Piel Suelta/Penicillium</span>
+              <input class="field" style="border-color:#fca5a5" id="pielSuelta1" type="number" step="1" min="0" placeholder="u" oninput="recalcAll()"/>
+              <input class="field" style="border-color:#fca5a5" id="pielSuelta2" type="number" step="1" min="0" placeholder="u" oninput="recalcAll()"/>
+              <div class="cal-pct rechazo" id="pudPielTot">0 u</div>
+              <div class="def-foto-btn" id="fotoPudPiel" onclick="triggerDefFoto('pudPiel')" title="Foto">📷</div>
+            </div>
+            <!-- Pudrición General -->
+            <div style="display:grid;grid-template-columns:150px 1fr 1fr 90px 32px;gap:6px;align-items:center;margin-bottom:5px">
+              <span style="font-size:11px;font-weight:700;color:var(--red)">Pudrición General</span>
+              <input class="field" style="border-color:#fca5a5" id="pudricionGen1" type="number" step="1" min="0" placeholder="u" oninput="recalcAll()"/>
+              <input class="field" style="border-color:#fca5a5" id="pudricionGen2" type="number" step="1" min="0" placeholder="u" oninput="recalcAll()"/>
+              <div class="cal-pct rechazo" id="pudGenTot">0 u</div>
+              <div class="def-foto-btn" id="fotoPudGen" onclick="triggerDefFoto('pudGen')" title="Foto">📷</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESGRANE — % = (desgrane * 100) / peso_prom_caja -->
+        <div class="qc-section">
+          <div class="qc-section-head">🫐 Desgrane y Totales</div>
+          <div class="qc-section-body">
+            <div style="font-size:10px;color:var(--text-3);font-weight:700;margin-bottom:6px">Fórmula %: (gramos_desgrane × 100) ÷ peso_promedio_caja</div>
+            <div style="display:grid;grid-template-columns:150px 1fr 1fr 90px;gap:6px;margin-bottom:6px">
+              <span class="med-label">Desgrane c/ semilla</span>
+              <input class="field" id="desgCSem1" type="number" step="0.1" oninput="calcDesgrane()"/>
+              <input class="field" id="desgCSem2" type="number" step="0.1" oninput="calcDesgrane()"/>
+              <div class="cal-pct" id="desgCSemProm">0%</div>
+            </div>
+            <div style="display:grid;grid-template-columns:150px 1fr 1fr 90px;gap:6px;margin-bottom:10px">
+              <span class="med-label">Desgrane s/ semilla</span>
+              <input class="field" id="desgSSem1" type="number" step="0.1" oninput="calcDesgrane()"/>
+              <input class="field" id="desgSSem2" type="number" step="0.1" oninput="calcDesgrane()"/>
+              <div class="cal-pct" id="desgSSemProm">0%</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div><span style="font-size:11px;font-weight:700;color:var(--text-2)">TOTAL DEFECTOS RACIMOS</span><div class="cal-pct" id="totalDefRacimos" style="margin-top:4px">0%</div></div>
+              <div><span style="font-size:11px;font-weight:700;color:var(--text-2)">TOTAL DEFECTOS BAYAS</span><div class="cal-pct" id="totalDefBayas" style="margin-top:4px">0%</div></div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /mTabDatos -->
+
+      <!-- TAB CHECK LIST -->
+      <div id="mTabCheck" class="hidden">
+        <div class="qc-section">
+          <div class="qc-section-head">📌 Otras Notas</div>
+          <div class="qc-section-body">
+            <div class="grid-3" style="margin-bottom:12px">
+              <div>
+                <div style="font-size:11px;font-weight:700;color:var(--text-2);margin-bottom:6px">APERTURA</div>
+                <div class="toggle-group">
+                  <button class="toggle-btn" data-group="apertura" data-val="buena" onclick="toggleBtn(this,'green')">buena</button>
+                  <button class="toggle-btn" data-group="apertura" data-val="regul" onclick="toggleBtn(this,'amber')">regul</button>
+                  <button class="toggle-btn" data-group="apertura" data-val="malo" onclick="toggleBtn(this,'red')">malo</button>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:11px;font-weight:700;color:var(--text-2);margin-bottom:6px">EMBALAJE</div>
+                <div class="toggle-group">
+                  <button class="toggle-btn" data-group="embalaje" data-val="bueno" onclick="toggleBtn(this,'green')">bueno</button>
+                  <button class="toggle-btn" data-group="embalaje" data-val="regul" onclick="toggleBtn(this,'amber')">regul</button>
+                  <button class="toggle-btn" data-group="embalaje" data-val="malo" onclick="toggleBtn(this,'red')">malo</button>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:11px;font-weight:700;color:var(--text-2);margin-bottom:6px">COND. ESCORAJO</div>
+                <div class="toggle-group">
+                  <button class="toggle-btn" data-group="escorajo" data-val="verde" onclick="toggleBtn(this,'green')">verde</button>
+                  <button class="toggle-btn" data-group="escorajo" data-val="leve" onclick="toggleBtn(this,'amber')">leve</button>
+                  <button class="toggle-btn" data-group="escorajo" data-val="moder" onclick="toggleBtn(this,'amber')">moder</button>
+                  <button class="toggle-btn" data-group="escorajo" data-val="sever" onclick="toggleBtn(this,'red')">sever</button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--text-2);margin-bottom:6px">CONDENSACIÓN</div>
+              <div class="toggle-group">
+                <button class="toggle-btn" data-group="condensacion" data-val="seco" onclick="toggleBtn(this,'green')">seco</button>
+                <button class="toggle-btn" data-group="condensacion" data-val="leve" onclick="toggleBtn(this,'amber')">leve</button>
+                <button class="toggle-btn" data-group="condensacion" data-val="severa" onclick="toggleBtn(this,'red')">severa</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="qc-section">
+          <div class="qc-section-head">⭐ Notas de la Muestra <span style="font-size:10px;opacity:.8;font-weight:400">(se asignan automáticamente según tolerancia y % defectos)</span></div>
+          <div class="qc-section-body">
+            <div id="notaAutoInfo" class="nota-auto-info hidden"></div>
+            <div class="grid-3" style="margin-top:10px">
+              <div>
+                <div style="font-size:11px;font-weight:700;color:var(--text-2);margin-bottom:8px">CALIDAD</div>
+                <div style="display:flex;gap:6px">
+                  <button class="nota-btn" id="notaCal1" onclick="selNota('cal','1')">1</button>
+                  <button class="nota-btn" id="notaCal2" onclick="selNota('cal','2')">2</button>
+                  <button class="nota-btn" id="notaCal3" onclick="selNota('cal','3')">3</button>
+                  <button class="nota-btn" id="notaCal4" onclick="selNota('cal','4')">4</button>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:11px;font-weight:700;color:var(--text-2);margin-bottom:8px">CONDICIÓN</div>
+                <div style="display:flex;gap:6px">
+                  <button class="nota-btn" id="notaCond1" onclick="selNota('cond','1')">1</button>
+                  <button class="nota-btn" id="notaCond2" onclick="selNota('cond','2')">2</button>
+                  <button class="nota-btn" id="notaCond3" onclick="selNota('cond','3')">3</button>
+                  <button class="nota-btn" id="notaCond4" onclick="selNota('cond','4')">4</button>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:11px;font-weight:700;color:var(--text-2);margin-bottom:8px">GENERAL</div>
+                <div style="display:flex;gap:6px">
+                  <button class="nota-btn" id="notaGenA" onclick="selNota('gen','A')">A</button>
+                  <button class="nota-btn" id="notaGenB" onclick="selNota('gen','B')">B</button>
+                  <button class="nota-btn" id="notaGenC" onclick="selNota('gen','C')">C</button>
+                  <button class="nota-btn" id="notaGenX" onclick="selNota('gen','X')">X</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="qc-section">
+          <div class="qc-section-head">📋 Observaciones y Resultado</div>
+          <div class="qc-section-body">
+            <div class="grid-2" style="margin-bottom:10px">
+              <div class="field-group"><label>Cumple Inocuidad</label>
+                <select class="field select-field" id="cumpleInocuidad">
+                  <option>Si Cumple</option><option>No Cumple</option>
+                </select>
+              </div>
+              <div class="field-group"><label>Observación Muestra</label><input class="field" id="obsMustra" placeholder="Comentario"/></div>
+            </div>
+            <div class="grid-2" style="margin-bottom:10px">
+              <div class="field-group"><label>Determinante</label><input class="field field-ro" id="determinante" placeholder="Brix 0" readonly/></div>
+              <div class="field-group"><label>Resolución</label>
+                <select class="field select-field" id="resolucion">
+                  <option value="">-- sel resolucion --</option>
+                  <option>Aprobado</option><option>Rechazado</option><option>Reproceso</option><option>Reembalaje</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="field-group"><label>Cajas Bajo Peso</label><input class="field" id="cajasBajoPeso" type="number" min="0"/></div>
+              <div class="field-group"><label>Clamshell Bajo Peso</label><input class="field" id="clamshellBajoPeso" type="number" min="0"/></div>
+              <div class="field-group"><label>A Reembalaje</label>
+                <select class="field select-field" id="aReembalaje">
+                  <option>NO</option><option>SI</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:10px" class="field-group"><label>Autoriza</label>
+              <select class="field select-field" id="autoriza">
+                <option value="">-- sel autoriza --</option>
+                <option>Jefe QC</option><option>Inspector</option><option>Gerente</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div><!-- /mTabCheck -->
+
+      <!-- TAB CONTROL DE PESO -->
+      <div id="mTabPeso" class="hidden">
+        <div class="qc-section">
+          <div class="qc-section-head">⚖️ Control de Peso — Hasta 50 Cajas</div>
+          <div class="qc-section-body">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap">
+              <div class="field-group" style="flex-direction:row;align-items:center;gap:8px">
+                <label style="white-space:nowrap">N° de cajas a pesar:</label>
+                <input type="number" class="field" id="numCajasPeso" min="1" max="50" value="10" style="width:80px" oninput="generarGridPeso()"/>
+              </div>
+              <div class="field-group" style="flex-direction:row;align-items:center;gap:8px">
+                <label style="white-space:nowrap">Peso rotulado (gr):</label>
+                <input type="number" class="field" id="pesoRofuladoCtrl" min="0" value="8200" style="width:100px" oninput="calcularPesos()"/>
+              </div>
+              <div class="field-group" style="flex-direction:row;align-items:center;gap:8px">
+                <label style="white-space:nowrap">Tolerancia ±(gr):</label>
+                <input type="number" class="field" id="toleranciaPeso" min="0" value="100" style="width:80px" oninput="calcularPesos()"/>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="limpiarPesos()">🗑️ Limpiar</button>
+            </div>
+
+            <!-- Grid de ingreso de pesos -->
+            <div id="gridPeso" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px"></div>
+
+            <!-- Resumen estadístico -->
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px">
+              <div style="background:#dbeafe;border-radius:var(--r-sm);padding:12px;text-align:center">
+                <div style="font-size:10px;font-weight:700;color:#1e40af;text-transform:uppercase;margin-bottom:4px">Promedio</div>
+                <div id="promedioPeso" style="font-size:22px;font-weight:800;color:#1d4ed8">—</div>
+                <div style="font-size:10px;color:#3b82f6">gramos</div>
+              </div>
+              <div style="background:#dcfce7;border-radius:var(--r-sm);padding:12px;text-align:center">
+                <div style="font-size:10px;font-weight:700;color:#166534;text-transform:uppercase;margin-bottom:4px">Peso Máx.</div>
+                <div id="maxPeso" style="font-size:22px;font-weight:800;color:#16a34a">—</div>
+                <div style="font-size:10px;color:#22c55e">gramos</div>
+              </div>
+              <div style="background:#fee2e2;border-radius:var(--r-sm);padding:12px;text-align:center">
+                <div style="font-size:10px;font-weight:700;color:#991b1b;text-transform:uppercase;margin-bottom:4px">Peso Mín.</div>
+                <div id="minPeso" style="font-size:22px;font-weight:800;color:#dc2626">—</div>
+                <div style="font-size:10px;color:#ef4444">gramos</div>
+              </div>
+              <div style="background:#fef3c7;border-radius:var(--r-sm);padding:12px;text-align:center">
+                <div style="font-size:10px;font-weight:700;color:#92400e;text-transform:uppercase;margin-bottom:4px">Rango</div>
+                <div id="rangoPeso" style="font-size:22px;font-weight:800;color:#d97706">—</div>
+                <div style="font-size:10px;color:#f59e0b">max - min</div>
+              </div>
+            </div>
+
+            <!-- Contadores por rango -->
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px">
+              <div style="background:#dcfce7;border:1px solid #86efac;border-radius:var(--r-sm);padding:10px;text-align:center">
+                <div style="font-size:10px;font-weight:700;color:#166534;text-transform:uppercase;margin-bottom:4px">✅ Dentro de tolerancia</div>
+                <div id="cajasOk" style="font-size:20px;font-weight:800;color:#16a34a">0</div>
+                <div id="cajasOkPct" style="font-size:11px;color:#22c55e">0%</div>
+              </div>
+              <div style="background:#fee2e2;border:1px solid #fca5a5;border-radius:var(--r-sm);padding:10px;text-align:center">
+                <div style="font-size:10px;font-weight:700;color:#991b1b;text-transform:uppercase;margin-bottom:4px">⬇️ Bajo peso</div>
+                <div id="cajasBajo" style="font-size:20px;font-weight:800;color:#dc2626">0</div>
+                <div id="cajasBajoPct" style="font-size:11px;color:#ef4444">0%</div>
+              </div>
+              <div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:var(--r-sm);padding:10px;text-align:center">
+                <div style="font-size:10px;font-weight:700;color:#92400e;text-transform:uppercase;margin-bottom:4px">⬆️ Sobre peso</div>
+                <div id="cajasSobre" style="font-size:20px;font-weight:800;color:#d97706">0</div>
+                <div id="cajasSobrePct" style="font-size:11px;color:#f59e0b">0%</div>
+              </div>
+            </div>
+
+            <!-- Barra visual de distribución -->
+            <div style="background:#f1f5f9;border-radius:var(--r-sm);padding:10px">
+              <div style="font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;margin-bottom:6px">Distribución de pesos</div>
+              <div id="barraDistribucion" style="display:flex;height:32px;border-radius:6px;overflow:hidden;gap:2px">
+                <div style="flex:1;background:#e2e8f0;border-radius:6px;display:grid;place-items:center;font-size:11px;color:var(--text-3)">Sin datos</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-3);margin-top:4px">
+                <span style="color:#dc2626">■ Bajo peso</span>
+                <span style="color:#16a34a">■ Dentro tolerancia</span>
+                <span style="color:#d97706">■ Sobre peso</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /mTabPeso -->
+
+      <!-- TAB FRUTA COMERCIAL -->
+      <div id="mTabComercial" class="hidden">
+        <div id="comercialNoDisponible" style="padding:30px;text-align:center;color:var(--text-3)">
+          <div style="font-size:36px;margin-bottom:10px">🍎</div>
+          <strong>No disponible para este módulo</strong>
+          <p style="font-size:12px;margin-top:6px">Fruta Comercial está disponible para: Cítricos, Manzanas, Cerezas y Paltas</p>
+        </div>
+        <div id="comercialContent" class="hidden">
+          <div class="qc-section">
+            <div class="qc-section-head" id="comercialHead">🍎 Registro Fruta Comercial</div>
+            <div class="qc-section-body">
+              <div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:var(--r-sm);padding:10px 14px;margin-bottom:12px;font-size:12px;color:#92400e">
+                ℹ️ Registra los defectos encontrados en la fruta comercial (descarte). Permite identificar el defecto predominante y calcular el porcentaje de fruta exportable.
+              </div>
+
+              <!-- Total fruta analizada -->
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap">
+                <div class="field-group" style="flex-direction:row;align-items:center;gap:8px">
+                  <label style="white-space:nowrap">Total fruta analizada (u):</label>
+                  <input type="number" class="field" id="totalFrutaComercial" min="0" value="100" style="width:100px" oninput="calcularComercial()"/>
+                </div>
+                <div class="field-group" style="flex-direction:row;align-items:center;gap:8px">
+                  <label style="white-space:nowrap">Fruta exportable (u):</label>
+                  <input type="number" class="field" id="frutaExportable" min="0" style="width:100px" oninput="calcularComercial()"/>
+                </div>
+              </div>
+
+              <!-- Tabla defectos comercial -->
+              <div style="font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">Defectos encontrados en fruta comercial</div>
+              <div style="display:grid;grid-template-columns:1fr 100px 80px;gap:6px;margin-bottom:6px;font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase">
+                <span>Defecto</span><span style="text-align:center">Unidades</span><span style="text-align:center">%</span>
+              </div>
+              <div id="comercialDefectosRows"></div>
+
+              <!-- Resumen -->
+              <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:8px">
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px">
+                  <div style="background:#dcfce7;border-radius:var(--r-sm);padding:12px;text-align:center">
+                    <div style="font-size:10px;font-weight:700;color:#166534;text-transform:uppercase;margin-bottom:4px">% Exportable</div>
+                    <div id="pctExportable" style="font-size:24px;font-weight:800;color:#16a34a">—</div>
+                  </div>
+                  <div style="background:#fee2e2;border-radius:var(--r-sm);padding:12px;text-align:center">
+                    <div style="font-size:10px;font-weight:700;color:#991b1b;text-transform:uppercase;margin-bottom:4px">% Comercial</div>
+                    <div id="pctComercial" style="font-size:24px;font-weight:800;color:#dc2626">—</div>
+                  </div>
+                  <div style="background:#dbeafe;border-radius:var(--r-sm);padding:12px;text-align:center">
+                    <div style="font-size:10px;font-weight:700;color:#1e40af;text-transform:uppercase;margin-bottom:4px">Defecto Principal</div>
+                    <div id="defectoPrincipal" style="font-size:13px;font-weight:800;color:#1d4ed8;line-height:1.2">—</div>
+                  </div>
+                </div>
+
+                <!-- Barra visual exportable vs comercial -->
+                <div style="background:#f1f5f9;border-radius:var(--r-sm);padding:10px">
+                  <div style="font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;margin-bottom:6px">Distribución exportable / comercial</div>
+                  <div id="barraComercial" style="display:flex;height:28px;border-radius:6px;overflow:hidden">
+                    <div style="flex:1;background:#e2e8f0;display:grid;place-items:center;font-size:11px;color:var(--text-3)">Sin datos</div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-3);margin-top:4px">
+                    <span style="color:#16a34a">■ Exportable</span>
+                    <span style="color:#dc2626">■ Comercial</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /mTabComercial -->
+
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeMuestraModal()">Cancelar</button>
+      <button class="btn btn-success" onclick="saveMuestra()">💾 Guardar muestra</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONFIGURACIÓN -->
+<div class="overlay hidden" id="configModal">
+  <div class="modal" style="max-width:680px">
+    <div class="modal-head">
+      <div class="modal-title">⚙️ Configuración del Sistema</div>
+      <div class="modal-sub">Gestiona zonas, productores y usuarios</div>
+    </div>
+    <div class="modal-body">
+      <div class="tab-bar">
+        <button class="tab active" id="cfgTabZonasBtn" onclick="switchCfgTab('zonas')">📍 Zonas</button>
+        <button class="tab" id="cfgTabProdsBtn" onclick="switchCfgTab('prods')">🏭 Productores</button>
+        <button class="tab" id="cfgTabUsersBtn" onclick="switchCfgTab('users')">👤 Usuarios</button>
+      </div>
+      <!-- Zonas -->
+      <div id="cfgTabZonas">
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <input class="field" id="cfgZonaNombre" placeholder="Nombre de zona..." style="flex:1"/>
+          <button class="btn btn-primary btn-sm" onclick="cfgAddZona()">+ Agregar</button>
+        </div>
+        <div id="cfgZonasList"></div>
+      </div>
+      <!-- Productores -->
+      <div id="cfgTabProds" class="hidden">
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+          <select class="field select-field" id="cfgProdZona" style="flex:1;min-width:140px"><option value="">Zona...</option></select>
+          <input class="field" id="cfgProdNombre" placeholder="Nombre del productor..." style="flex:2;min-width:180px"/>
+          <button class="btn btn-primary btn-sm" onclick="cfgAddProd()">+ Agregar</button>
+        </div>
+        <div id="cfgProdsList"></div>
+      </div>
+      <!-- Usuarios -->
+      <div id="cfgTabUsers" class="hidden">
+        <div style="background:var(--blue-light);border-radius:var(--r-sm);padding:10px 14px;margin-bottom:12px;font-size:12.5px;color:#1e40af">
+          ⚠️ Cambio de contraseña para el usuario actual (<strong id="cfgCurrentUser"></strong>)
+        </div>
+        <div class="grid-2" style="margin-bottom:10px">
+          <div class="field-group"><label>Contraseña actual</label><input class="field" type="password" id="cfgPwdActual" placeholder="••••••"/></div>
+          <div class="field-group"><label>Nueva contraseña</label><input class="field" type="password" id="cfgPwdNueva" placeholder="••••••"/></div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="cfgCambiarPwd()">Cambiar contraseña</button>
+        <hr style="margin:16px 0;border:none;border-top:1px solid var(--border)"/>
+        <div style="font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">Agregar Inspector</div>
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <input class="field" id="cfgNewUser" placeholder="Usuario" style="flex:1"/>
+          <input class="field" type="password" id="cfgNewPwd" placeholder="Contraseña" style="flex:1"/>
+          <button class="btn btn-primary btn-sm" onclick="cfgAddUser()">+ Agregar</button>
+        </div>
+        <div id="cfgUsersList"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeConfigModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ELIMINAR -->
+<div class="overlay hidden" id="deleteModal">
+  <div class="modal" style="max-width:360px">
+    <div class="modal-head"><div class="modal-title">¿Eliminar registro?</div><div class="modal-sub">Esta acción no se puede deshacer.</div></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeDeleteModal()">Cancelar</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn">Eliminar</button>
+    </div>
+  </div>
+</div>
+<div id="toastContainer"></div>
+
+<script>
+// ══════════════════════════════════════════════
+//  DATOS
+// ══════════════════════════════════════════════
+const STORAGE_KEY='qcquality-v9';
+const defaultData={
+  users:[{username:'admin',password:'1234'}],
+  zones:[{id:'z1',name:'Norte'},{id:'z2',name:'Centro'},{id:'z3',name:'Sur'}],
+  producers:[
+    {id:'p1',zoneId:'z1',name:'Productor A - Norte'},{id:'p2',zoneId:'z1',name:'Productor B - Norte'},
+    {id:'p3',zoneId:'z2',name:'Productor C - Centro'},{id:'p4',zoneId:'z3',name:'Productor D - Sur'}
+  ],
+  menus:[
+    {id:'m1',label:'Clementina',icon:'🍊',sub:[{id:'s1',label:'Clement Exp'}]},
+    {id:'m2',label:'Uvas',icon:'🍇',sub:[{id:'s2',label:'Uva Export'},{id:'s2b',label:'Uva Mesa'}]},
+    {id:'m3',label:'Manzanas',icon:'🍎',sub:[{id:'s3',label:'Manzana Export'}]},
+    {id:'m4',label:'Paltas',icon:'🥑',sub:[{id:'s4',label:'Palta Export'}]},
+    {id:'m5',label:'Cerezas',icon:'🍒',sub:[{id:'s5',label:'Cereza Export'}]}
+  ],
+  records:[]
+};
+function loadData(){try{const r=localStorage.getItem(STORAGE_KEY);if(!r){localStorage.setItem(STORAGE_KEY,JSON.stringify(defaultData));return structuredClone(defaultData);}return JSON.parse(r);}catch(e){return structuredClone(defaultData);}}
+function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state.data));}
+
+const state={
+  data:loadData(),
+  session:{user:null,zoneId:'',producerId:'',moduleId:'m1',submenuId:'s1',wizardStep:1},
+  sessionCount:0,deleteTarget:null,editingRecordId:null,
+  currentMuestras:[],editingMuestraIdx:null,
+  mueNotas:{cal:null,cond:null,gen:null},
+  mueToggles:{apertura:null,embalaje:null,escorajo:null,condensacion:null}
+};
+
+// ══════════════════════════════════════════════
+//  DEFINICIONES
+// ══════════════════════════════════════════════
+// Calidad en GRAMOS — % = (def_gr * 100) / peso_caja
+const CAL_DEFECTOS=['Bajo Calibre','Fuera de Color','Bajo Peso','Sobre Peso','Ralos/Palidos','Deformes','Compactos','Quemados Sol','Uvillas','Russet','Otros'];
+// Condición Bayas en UNIDADES — % = (def_u * peso_baya * 100) / peso_caja
+const COND_BAYAS=['Acuosas','Partidura Nat.','Reventadas','Desgarro Ped.','Machucones','Otros'];
+// Condición Racimos en GRAMOS — % = (def_gr * 100) / peso_baya
+const COND_RACIMOS=['Palo Negro','Débiles','Partido Longitud','Deshidratados','Pardeam. Superf.','Oidio','Mediana Consistencia'];
+
+// Mediciones calificadas (2 cajas)
+const MED_CAL_ROWS=[
+  {id:'brix',label:'BRIX',unit:'°'},
+  {id:'brixAcid',label:'Relac. Brix/Acid',unit:'°/%'}
+];
+// Mediciones (2 cajas)
+const MED_ROWS=[
+  {id:'pesoNeto',label:'Peso Neto',unit:'gr'},
+  {id:'pesoBaya',label:'Peso Baya',unit:'gr'},
+  {id:'diamMed',label:'Diám. Medio',unit:'mm'},
+  {id:'diamMin2',label:'Diám. Mínimo',unit:'mm'},
+  {id:'diamMax2',label:'Diám. Máximo',unit:'mm'},
+  {id:'racimos',label:'N° Racimos',unit:'#'},
+  {id:'bolsas',label:'Envases/Bolsas',unit:'#'}
+];
+
+// Tolerancias: por tipo, [limite_obs, limite_rej] en %
+// Nota: 1=excelente ≤ límite_obs/2, 2=bueno ≤ límite_obs, 3=observacion ≤ límite_rej, 4=rechazo
+const TOLERANCIAS={
+  'Premium':   {cal_obs:3, cal_rej:5,  cond_obs:2,  cond_rej:4},
+  'Estándar':  {cal_obs:5, cal_rej:8,  cond_obs:4,  cond_rej:7},
+  'Laxa':      {cal_obs:8, cal_rej:12, cond_obs:6,  cond_rej:10},
+  '':          {cal_obs:5, cal_rej:8,  cond_obs:4,  cond_rej:7}
+};
+
+// ══════════════════════════════════════════════
+//  UTILS
+// ══════════════════════════════════════════════
+const $=id=>document.getElementById(id);
+const show=el=>el.classList.remove('hidden');
+const hide=el=>el.classList.add('hidden');
+function toast(msg,type='success'){
+  const t=document.createElement('div');t.className=`toast toast-${type}`;t.textContent=msg;
+  $('toastContainer').appendChild(t);
+  setTimeout(()=>{t.style.animation='fadeOut .3s ease forwards';setTimeout(()=>t.remove(),300);},2800);
+}
+function fmtDate(s){if(!s)return'—';const[y,m,d]=s.split('-');return`${d}/${m}/${y}`;}
+function pct(v){return(v||0).toFixed(1)+'%';}
+function numVal(id){return Number($(id)?.value||0)||0;}
+
+// ══════════════════════════════════════════════
+//  AUTH
+// ══════════════════════════════════════════════
+$('loginBtn').addEventListener('click',doLogin);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('loginView').classList.contains('hidden'))doLogin();});
+function doLogin(){
+  const u=$('username').value.trim(),p=$('password').value.trim();
+  const user=state.data.users.find(x=>x.username===u&&x.password===p);
+  if(!user){show($('loginError'));return;}
+  hide($('loginError'));state.session.user=u;
+  hide($('loginView'));show($('appView'));
+  $('statusBadge').textContent=`${u} · Offline`;
+  renderAll();toast('Bienvenido, '+u);
+}
+$('logoutBtn').addEventListener('click',()=>{hide($('appView'));show($('loginView'));state.session.user=null;});
+
+// ══════════════════════════════════════════════
+//  CONTEXT BAR
+// ══════════════════════════════════════════════
+function updateContextBar(){
+  const zone=state.data.zones.find(z=>z.id===state.session.zoneId);
+  const prod=state.data.producers.find(p=>p.id===state.session.producerId);
+  const mod=state.data.menus.find(m=>m.id===state.session.moduleId);
+  const sub=mod?.sub.find(s=>s.id===state.session.submenuId);
+  $('ctxZoneLabel').textContent=zone?zone.name:'Zona';
+  $('ctxProdLabel').textContent=prod?prod.name.split(' - ')[0]:'Productor';
+  $('ctxModuleLabel').textContent=sub?`${mod.icon} ${sub.label}`:'Módulo';
+  $('ctxZone').className='ctx-step'+(zone?' filled':'');
+  $('ctxProd').className='ctx-step'+(prod?' filled':'');
+  $('ctxModule').className='ctx-step'+(sub?' filled':'');
+  if(zone&&prod)$('statusBadge').textContent=`${zone.name} · ${prod.name.split(' - ')[0]}`;
+  else $('statusBadge').textContent=`${state.session.user||''} · Offline`;
+}
+function clearContext(){state.session.zoneId='';state.session.producerId='';state.session.wizardStep=1;hide($('tableSection'));show($('wizardSection'));updateContextBar();renderWizard();}
+function goToStep(n){state.session.wizardStep=n;renderWizard();}
+
+// ══════════════════════════════════════════════
+//  WIZARD
+// ══════════════════════════════════════════════
+function renderWizard(){
+  const hasZone=!!state.session.zoneId,hasProd=!!state.session.producerId;
+  if(hasZone&&hasProd){hide($('wizardSection'));show($('tableSection'));}else{show($('wizardSection'));hide($('tableSection'));}
+  ['wstep1','wstep2','wstep3'].forEach((s,i)=>{const el=$(s);el.className='wstep';if(i+1<state.session.wizardStep)el.classList.add('done');if(i+1===state.session.wizardStep)el.classList.add('current');});
+  ['wPage1','wPage2','wPage3'].forEach((p,i)=>{i+1===state.session.wizardStep?show($(p)):hide($(p));});
+  $('wBackBtn').style.display=state.session.wizardStep>1?'inline-flex':'none';
+  if(state.session.wizardStep===1)$('zoneButtons').innerHTML=state.data.zones.map(z=>`<button type="button" class="btn ${state.session.zoneId===z.id?'btn-primary':'btn-ghost'}" style="flex-direction:column;padding:16px;gap:4px" onclick="selectZone('${z.id}')"><span style="font-size:22px">📍</span>${z.name}</button>`).join('');
+  if(state.session.wizardStep===2){
+    const prods=state.data.producers.filter(p=>p.zoneId===state.session.zoneId);
+    $('producerButtons').innerHTML=prods.map(p=>`<button type="button" class="btn ${state.session.producerId===p.id?'btn-primary':'btn-ghost'}" style="flex-direction:column;padding:16px;gap:4px;font-size:13px" onclick="selectProducer('${p.id}')"><span style="font-size:22px">🏭</span>${p.name}</button>`).join('');
+    if(!prods.length)$('producerButtons').innerHTML='<p style="color:var(--text-3);font-size:13px">No hay productores para esta zona.</p>';
+  }
+  if(state.session.wizardStep===3)$('moduleButtons').innerHTML=state.data.menus.map(m=>`<button type="button" class="btn ${state.session.moduleId===m.id?'btn-primary':'btn-ghost'}" style="flex-direction:column;padding:14px;gap:4px;font-size:13px" onclick="selectModule('${m.id}')"><span style="font-size:26px">${m.icon}</span>${m.label}</button>`).join('');
+}
+function selectZone(id){state.session.zoneId=id;state.session.producerId='';state.session.wizardStep=2;updateContextBar();renderWizard();renderSideSelects();}
+function selectProducer(id){state.session.producerId=id;state.session.wizardStep=3;updateContextBar();renderWizard();renderSideSelects();}
+function selectModule(id){state.session.moduleId=id;const mod=state.data.menus.find(m=>m.id===id);state.session.submenuId=mod.sub[0]?.id||'';hide($('wizardSection'));show($('tableSection'));updateContextBar();renderMenuTree();renderTable();}
+function wizardBack(){state.session.wizardStep=Math.max(1,state.session.wizardStep-1);renderWizard();}
+
+// ══════════════════════════════════════════════
+//  SIDEBAR
+// ══════════════════════════════════════════════
+function renderSideSelects(){
+  $('sideZoneSelect').innerHTML='<option value="">Selecciona zona...</option>'+state.data.zones.map(z=>`<option value="${z.id}"${z.id===state.session.zoneId?' selected':''}>${z.name}</option>`).join('');
+  const prods=state.data.producers.filter(p=>p.zoneId===state.session.zoneId);
+  $('sideProdSelect').innerHTML='<option value="">Selecciona productor...</option>'+prods.map(p=>`<option value="${p.id}"${p.id===state.session.producerId?' selected':''}>${p.name}</option>`).join('');
+}
+$('sideZoneSelect').addEventListener('change',e=>{state.session.zoneId=e.target.value;state.session.producerId='';state.session.wizardStep=1;updateContextBar();renderWizard();renderSideSelects();renderTable();});
+$('sideProdSelect').addEventListener('change',e=>{state.session.producerId=e.target.value;if(e.target.value){hide($('wizardSection'));show($('tableSection'));}updateContextBar();renderTable();});
+function renderMenuTree(){
+  $('sideMenuTree').innerHTML=state.data.menus.map(m=>{
+    const isA=m.id===state.session.moduleId;
+    return`<div class="nav-group"><button class="nav-item ${isA?'active':''}" onclick="selectModule('${m.id}')"><span>${m.icon}</span>${m.label}</button>${isA?`<div class="nav-sub">${m.sub.map(s=>`<button class="nav-sub-item ${s.id===state.session.submenuId?'active':''}" onclick="selectSub('${s.id}')">${s.label}</button>`).join('')}</div>`:''}</div>`;
+  }).join('');
+}
+function selectSub(id){state.session.submenuId=id;renderMenuTree();renderTable();}
+
+// ══════════════════════════════════════════════
+//  TABLA
+// ══════════════════════════════════════════════
+function renderTable(){
+  if(!state.session.zoneId||!state.session.producerId){hide($('tableSection'));return;}
+  show($('tableSection'));
+  const mod=state.data.menus.find(m=>m.id===state.session.moduleId);
+  const sub=mod?.sub.find(s=>s.id===state.session.submenuId);
+  const prod=state.data.producers.find(p=>p.id===state.session.producerId);
+  $('tableTitle').textContent=`${mod?.icon||''} ${sub?.label||'Registros'} — ${prod?.name||''}`;
+  let rows=state.data.records.filter(r=>r.zoneId===state.session.zoneId&&r.producerId===state.session.producerId&&r.moduleId===state.session.moduleId&&r.submenuId===state.session.submenuId);
+  const q=$('searchInput')?.value?.toLowerCase()||'';
+  if(q)rows=rows.filter(r=>Object.values(r).join(' ').toLowerCase().includes(q));
+  const tbody=$('tableBody');
+  if(!rows.length){
+    tbody.innerHTML=`<tr><td colspan="12"><div class="empty-state"><div class="empty-icon">${mod?.icon||'📋'}</div><strong>Sin registros</strong><p>Haz clic en "+ Nueva inspección" para comenzar.</p></div></td></tr>`;
+    $('tableFooter').textContent='Sin registros';return;
+  }
+  const bm={ok:'badge-green',obs:'badge-amber',rej:'badge-red',transcurso:'badge-blue',terminado:'badge-green'};
+  const lm={ok:'Aprobado',obs:'Observación',rej:'Rechazado',transcurso:'En Transcurso',terminado:'Terminado'};
+  tbody.innerHTML=rows.map(r=>`<tr>
+    <td class="mono">${fmtDate(r.fecha)}</td>
+    <td><strong>${r.variedad||'—'}</strong></td>
+    <td>${r.exportador||'—'}</td>
+    <td class="mono">${r.lote||'—'}</td>
+    <td>${r.emba||'—'}</td>
+    <td>${r.cali||'—'}</td>
+    <td><span class="badge badge-blue">${(r.muestras||[]).length} mue.</span></td>
+    <td>${r.notaCalidad?`<span class="badge ${Number(r.notaCalidad)>=4?'badge-red':Number(r.notaCalidad)>=3?'badge-amber':'badge-green'}">${r.notaCalidad}</span>`:'—'}</td>
+    <td>${r.notaCondicion?`<span class="badge ${Number(r.notaCondicion)>=4?'badge-red':Number(r.notaCondicion)>=3?'badge-amber':'badge-green'}">${r.notaCondicion}</span>`:'—'}</td>
+    <td>${r.notaGeneral||'—'}</td>
+    <td><span class="badge ${bm[r.estadoLote]||'badge-blue'}">${lm[r.estadoLote]||r.estadoLote||'—'}</span></td>
+    <td style="white-space:nowrap;display:flex;gap:4px">
+      <button class="btn btn-ghost btn-sm btn-icon" onclick="editRecord('${r.id}')" title="Editar">✏️</button>
+      <button class="btn btn-ghost btn-sm btn-icon" onclick="confirmDelete('${r.id}')" title="Eliminar">🗑️</button>
+    </td>
+  </tr>`).join('');
+  $('tableFooter').textContent=`${rows.length} registro(s) · ${sub?.label||''}`;
+}
+$('searchInput').addEventListener('input',renderTable);
+
+// ══════════════════════════════════════════════
+//  MODAL PRINCIPAL
+// ══════════════════════════════════════════════
+function showFormModal(editId){
+  clearMainForm();
+  state.currentMuestras=[];
+  state.editingRecordId=editId||null;
+  if(editId){
+    const r=state.data.records.find(x=>x.id===editId);
+    if(!r)return;
+    $('recordId').value=r.id;
+    $('fechaInput').value=r.fecha||'';$('variedad').value=r.variedad||'';$('cali').value=r.cali||'';
+    $('tipoInsp').value=r.tipoInsp||'Proceso Packing';$('emba').value=r.emba||'';$('etiq').value=r.etiq||'';
+    $('tolerancia').value=r.tolerancia||'';$('exportador').value=r.exportador||'';
+    $('lote').value=r.lote||'';$('cajas').value=r.cajas||'';$('packing').value=r.packing||'';$('turno').value=r.turno||'';
+    $('pesoRotulado').value=r.pesoRotulado||'';$('pesoMinimo').value=r.pesoMinimo||'';
+    $('diamMin').value=r.diamMin||'';$('diamMax').value=r.diamMax||'';
+    $('estadoLote').value=r.estadoLote||'transcurso';$('estado').value=r.estado||'ok';
+    $('comentario').value=r.comentario||'';
+    $('notaCalidad').value=r.notaCalidad||'';$('notaCondicion').value=r.notaCondicion||'';$('notaGeneral').value=r.notaGeneral||'';
+    $('resumenDefectos').value=r.resumenDefectos||'';
+    $('refExportador').value=r.refExportador||'';$('temperatura').value=r.temperatura||'';$('termoId').value=r.termoId||'';
+    $('inspector').value=r.inspector||'';$('grupoQC').value=r.grupoQC||'1';$('estadoPub').value=r.estadoPub||'Espera';
+    state.currentMuestras=r.muestras?JSON.parse(JSON.stringify(r.muestras)):[];
+    $('modalTitle').textContent='Editar inspección';$('saveBtn').textContent='💾 Actualizar';
+  }else{
+    $('fechaInput').valueAsDate=new Date();
+    $('modalTitle').textContent='Nueva inspección';$('saveBtn').textContent='💾 Guardar inspección';
+  }
+  switchMainTab('info');updateMueCount();show($('formModal'));
+}
+function closeFormModal(){hide($('formModal'));clearMainForm();}
+function clearMainForm(){$('recordId').value='';}
+function switchMainTab(tab){
+  const tabs=['info','muestras','informe'];
+  tabs.forEach(t=>{
+    const panel=$('tab'+t.charAt(0).toUpperCase()+t.slice(1));
+    const btn=$('tab'+t.charAt(0).toUpperCase()+t.slice(1)+'Btn');
+    if(panel)panel.classList.toggle('hidden',t!==tab);
+    if(btn)btn.classList.toggle('active',t===tab);
+  });
+  const printBtn=$('printInformeBtn');
+  if(printBtn)printBtn.style.display=(tab==='informe'?'inline-flex':'none');
+  if(tab==='muestras')renderMuestrasList();
+  if(tab==='informe')renderInforme();
+}
+
+function saveRecord(){
+  const varVal=$('variedad').value.trim();
+  if(!varVal){toast('La variedad es obligatoria','error');return;}
+  const id=$('recordId').value||`r${Date.now()}`;
+
+  // Calcular notas promedio de muestras (Bloque 2 del debe_ser_pegado)
+  var NC=[],ND=[],NG=[];
+  if(state.currentMuestras){state.currentMuestras.forEach(function(m){if(m.notaCal)NC.push(m.notaCal);if(m.notaCond)ND.push(m.notaCond);if(m.notaGen)NG.push(m.notaGen);});}
+  function P(a){if(!a.length)return'';var s=0;a.forEach(function(v){s+=Number(v)||0;});return(s/a.length).toFixed(1);}
+  $('notaCalidad').value=P(NC);$('notaCondicion').value=P(ND);$('notaGeneral').value=P(NG);
+
+  // Determinar si alguna muestra es rechazo
+  const hayRechazo=state.currentMuestras.some(m=>m.esRechazo);
+  const estadoFinal=hayRechazo?'rej':$('estado').value;
+
+  const rec={
+    id,zoneId:state.session.zoneId,producerId:state.session.producerId,
+    moduleId:state.session.moduleId,submenuId:state.session.submenuId,
+    fecha:$('fechaInput').value,variedad:varVal,
+    cali:$('cali').value,tipoInsp:$('tipoInsp').value,
+    emba:$('emba').value,etiq:$('etiq').value,tolerancia:$('tolerancia').value,
+    exportador:$('exportador').value,
+    lote:$('lote').value,cajas:$('cajas').value,packing:$('packing').value,turno:$('turno').value,
+    pesoRotulado:$('pesoRotulado').value,pesoMinimo:$('pesoMinimo').value,
+    diamMin:$('diamMin').value,diamMax:$('diamMax').value,
+    estadoLote:$('estadoLote').value,estado:estadoFinal,
+    comentario:$('comentario').value,
+    notaCalidad:$('notaCalidad').value,notaCondicion:$('notaCondicion').value,
+    notaGeneral:$('notaGeneral').value,resumenDefectos:$('resumenDefectos').value,
+    refExportador:$('refExportador').value,temperatura:$('temperatura').value,termoId:$('termoId').value,
+    inspector:$('inspector').value,grupoQC:$('grupoQC').value,estadoPub:$('estadoPub').value,
+    muestras:state.currentMuestras,
+    cat:'',updatedAt:new Date().toISOString()
+  };
+  const idx=state.data.records.findIndex(r=>r.id===id);
+  if(idx>=0){state.data.records[idx]=rec;toast('Inspección actualizada');}
+  else{state.data.records.unshift(rec);state.sessionCount++;toast('Inspección guardada ✓');}
+  saveData();closeFormModal();updateStats();renderTable();
+  if(hayRechazo)toast('⛔ Lote RECHAZADO por defecto crítico en muestra','error');
+}
+
+// ══════════════════════════════════════════════
+//  MUESTRAS
+// ══════════════════════════════════════════════
+function updateMueCount(){$('mueCount').textContent=state.currentMuestras.length;}
+function renderMuestrasList(){
+  const c=$('muestrasList');
+  if(!state.currentMuestras.length){
+    c.innerHTML='<div class="empty-state" style="padding:24px"><div class="empty-icon">🔬</div><strong>Sin muestras</strong><p>Agrega la primera muestra con el botón de arriba</p></div>';
+    return;
+  }
+  c.innerHTML=state.currentMuestras.map((m,i)=>
+    `<div class="muestra-item ${m.esRechazo?'rechazada':''}">
+      <div>
+        ${m.esRechazo?'<span style="font-size:11px;font-weight:800;color:var(--red);margin-right:8px">⛔ RECHAZADA</span>':''}
+        <strong>Muestra ${i+1}</strong>
+        ${m.pallet?`· Pallet ${m.pallet}`:''}
+        ${m.fechaEmb?`· ${fmtDate(m.fechaEmb)}`:''}
+        ${m.mCalibre?`· ${m.mCalibre}`:''}
+        <span class="badge badge-blue" style="margin-left:8px">Cal: ${m.notaCal||'—'}</span>
+        <span class="badge badge-green" style="margin-left:4px">Cond: ${m.notaCond||'—'}</span>
+        <span class="badge badge-amber" style="margin-left:4px">Gen: ${m.notaGen||'—'}</span>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-ghost btn-sm" onclick="editMuestra(${i})">✏️</button>
+        <button class="btn btn-ghost btn-sm" onclick="deleteMuestra(${i})">🗑️</button>
+      </div>
+    </div>`
+  ).join('');
+}
+
+function openMuestraModal(idx){
+  state.editingMuestraIdx=(idx===undefined?null:idx);
+  clearMuestraForm();
+  if(idx!==undefined&&idx!==null){
+    const m=state.currentMuestras[idx];
+    $('mPallet').value=m.pallet||'';$('mFechaEmb').value=m.fechaEmb||'';$('mCajasPallet').value=m.cajasPallet||'';
+    $('mCalibre').value=m.mCalibre||'';$('mHora1').value=m.hora1||'';
+    $('mPlu1').value=m.plu1||'';$('mPlu2').value=m.plu2||'';
+    $('mLinea1').value=m.linea1||'';$('mLinea2').value=m.linea2||'';
+    $('mEmb1').value=m.emb1||'';$('mEmb2').value=m.emb2||'';
+    $('mSel1').value=m.sel1||'';$('mSel2').value=m.sel2||'';
+    MED_CAL_ROWS.forEach(r=>['1','2'].forEach(n=>{const el=$(r.id+'_'+n);if(el)el.value=m['med_'+r.id+'_'+n]||'';}));
+    MED_ROWS.forEach(r=>['1','2'].forEach(n=>{const el=$(r.id+'_'+n);if(el)el.value=m['med_'+r.id+'_'+n]||'';}));
+    CAL_DEFECTOS.forEach((_,i)=>['1','2'].forEach(n=>{const el=$('calD_'+i+'_'+n);if(el)el.value=m['calD_'+i+'_'+n]||'';}));
+    COND_BAYAS.forEach((_,i)=>['1','2'].forEach(n=>{const el=$('condB_'+i+'_'+n);if(el)el.value=m['condB_'+i+'_'+n]||'';}));
+    COND_RACIMOS.forEach((_,i)=>['1','2'].forEach(n=>{const el=$('condR_'+i+'_'+n);if(el)el.value=m['condR_'+i+'_'+n]||'';}));
+    ['pudricionAcida1','pudricionAcida2','pielSuelta1','pielSuelta2','pudricionGen1','pudricionGen2'].forEach(id=>{const el=$(id);if(el)el.value=m[id]||'';});
+    ['desgCSem1','desgCSem2','desgSSem1','desgSSem2'].forEach(id=>{const el=$(id);if(el)el.value=m[id]||'';});
+    state.mueNotas={cal:m.notaCal||null,cond:m.notaCond||null,gen:m.notaGen||null};
+    state.mueToggles={apertura:m.apertura||null,embalaje:m.embalaje||null,escorajo:m.escorajo||null,condensacion:m.condensacion||null};
+    $('cumpleInocuidad').value=m.cumpleInocuidad||'Si Cumple';
+    $('obsMustra').value=m.obsMustra||'';$('resolucion').value=m.resolucion||'';
+    $('cajasBajoPeso').value=m.cajasBajoPeso||'';$('clamshellBajoPeso').value=m.clamshellBajoPeso||'';
+    $('aReembalaje').value=m.aReembalaje||'NO';$('autoriza').value=m.autoriza||'';
+    renderNotaBtns();renderToggleBtns();
+  }else{
+    $('mFechaEmb').valueAsDate=new Date();
+    state.mueNotas={cal:null,cond:null,gen:null};
+    state.mueToggles={apertura:null,embalaje:null,escorajo:null,condensacion:null};
+    renderNotaBtns();renderToggleBtns();
+  }
+  recalcAll();
+  switchMueTab('datos');
+  show($('muestraModal'));
+}
+function editMuestra(i){openMuestraModal(i);}
+function deleteMuestra(i){state.currentMuestras.splice(i,1);updateMueCount();renderMuestrasList();}
+function closeMuestraModal(){hide($('muestraModal'));}
+
+function clearMuestraForm(){
+  [$('mPallet'),$('mCajasPallet'),$('mHora1')].forEach(el=>{if(el)el.value='';});
+  document.querySelectorAll('[id^="calD_"],[id^="condB_"],[id^="condR_"]').forEach(el=>el.value='');
+  document.querySelectorAll('[id^="desgCSem"],[id^="desgSSem"],[id^="pudricionAcida"],[id^="pielSuelta"],[id^="pudricionGen"]').forEach(el=>el.value='');
+  MED_CAL_ROWS.forEach(r=>['1','2'].forEach(n=>{const el=$(r.id+'_'+n);if(el)el.value='';}));
+  MED_ROWS.forEach(r=>['1','2'].forEach(n=>{const el=$(r.id+'_'+n);if(el)el.value='';}));
+}
+
+function switchMueTab(tab){
+  ['datos','check','peso','comercial'].forEach(t=>{
+    const key=t.charAt(0).toUpperCase()+t.slice(1);
+    $('mTab'+key)?.classList.toggle('hidden',t!==tab);
+    $('mTab'+key+'Btn')?.classList.toggle('active',t===tab);
+  });
+  if(tab==='peso') generarGridPeso();
+  if(tab==='comercial') initComercial();
+}
+
+function saveMuestra(){
+  // ── Bloque 1 (debe_ser_pegado): detección de pudrición ──
+  var puds=['pudricionAcida1','pudricionAcida2','pielSuelta1','pielSuelta2','pudricionGen1','pudricionGen2'];
+  var esRechazo=false;
+  puds.forEach(function(d){var e=document.getElementById(d);if(e&&Number(e.value||0)>0)esRechazo=true;});
+  if(esRechazo){
+    state.mueNotas.cal='4';state.mueNotas.cond='4';
+    var r=document.getElementById('resolucion');if(r)r.value='Rechazado';
+    renderNotaBtns();
+  }
+  // ─────────────────────────────────────────────────────────
+
+  const mue={
+    pallet:$('mPallet').value,fechaEmb:$('mFechaEmb').value,cajasPallet:$('mCajasPallet').value,
+    mCalibre:$('mCalibre').value,hora1:$('mHora1').value,
+    plu1:$('mPlu1').value,plu2:$('mPlu2').value,linea1:$('mLinea1').value,linea2:$('mLinea2').value,
+    emb1:$('mEmb1').value,emb2:$('mEmb2').value,sel1:$('mSel1').value,sel2:$('mSel2').value,
+    ...getMedValues(),...getCalValues(),
+    desgCSem1:$('desgCSem1').value,desgCSem2:$('desgCSem2').value,
+    desgSSem1:$('desgSSem1').value,desgSSem2:$('desgSSem2').value,
+    pudricionAcida1:$('pudricionAcida1').value,pudricionAcida2:$('pudricionAcida2').value,
+    pielSuelta1:$('pielSuelta1').value,pielSuelta2:$('pielSuelta2').value,
+    pudricionGen1:$('pudricionGen1').value,pudricionGen2:$('pudricionGen2').value,
+    notaCal:state.mueNotas.cal,notaCond:state.mueNotas.cond,notaGen:state.mueNotas.gen,
+    apertura:state.mueToggles.apertura,embalaje:state.mueToggles.embalaje,
+    escorajo:state.mueToggles.escorajo,condensacion:state.mueToggles.condensacion,
+    cumpleInocuidad:$('cumpleInocuidad').value,obsMustra:$('obsMustra').value,
+    resolucion:$('resolucion').value,cajasBajoPeso:$('cajasBajoPeso').value,
+    clamshellBajoPeso:$('clamshellBajoPeso').value,aReembalaje:$('aReembalaje').value,
+    autoriza:$('autoriza').value,
+    controlPeso:getPesoDataToSave(),
+    frutaComercial:getComercialDataToSave(),
+    esRechazo
+  };
+
+  if(state.editingMuestraIdx!==null)state.currentMuestras[state.editingMuestraIdx]=mue;
+  else state.currentMuestras.push(mue);
+
+  updateMueCount();renderMuestrasList();closeMuestraModal();
+  if(esRechazo){toast('⛔ MUESTRA RECHAZADA — Pudrición detectada (Nota 4)','error');}
+  else{toast(`Muestra ${state.editingMuestraIdx!==null?'actualizada':'agregada'} ✓`);}
+}
+
+function getMedValues(){
+  const obj={};
+  MED_CAL_ROWS.forEach(r=>['1','2'].forEach(n=>{const el=$(r.id+'_'+n);if(el)obj['med_'+r.id+'_'+n]=el.value;}));
+  MED_ROWS.forEach(r=>['1','2'].forEach(n=>{const el=$(r.id+'_'+n);if(el)obj['med_'+r.id+'_'+n]=el.value;}));
+  return obj;
+}
+function getCalValues(){
+  const obj={};
+  CAL_DEFECTOS.forEach((_,i)=>['1','2'].forEach(n=>{const el=$('calD_'+i+'_'+n);if(el)obj['calD_'+i+'_'+n]=el.value;}));
+  COND_BAYAS.forEach((_,i)=>['1','2'].forEach(n=>{const el=$('condB_'+i+'_'+n);if(el)obj['condB_'+i+'_'+n]=el.value;}));
+  COND_RACIMOS.forEach((_,i)=>['1','2'].forEach(n=>{const el=$('condR_'+i+'_'+n);if(el)obj['condR_'+i+'_'+n]=el.value;}));
+  return obj;
+}
+
+// ══════════════════════════════════════════════
+//  FILAS DINÁMICAS (2 cajas)
+// ══════════════════════════════════════════════
+function buildMedRow(label,unit,id){
+  return`<div style="display:grid;grid-template-columns:140px 1fr 1fr 60px 80px;gap:6px;align-items:center;margin-bottom:6px">
+    <span class="med-label"><span class="med-unit">${unit}</span> ${label}</span>
+    <input class="field" id="${id}_1" type="number" step="0.01" oninput="calcMedProm('${id}');recalcAll()"/>
+    <input class="field" id="${id}_2" type="number" step="0.01" oninput="calcMedProm('${id}');recalcAll()"/>
+    <span class="med-prom-label">PROM</span>
+    <div class="med-prom-val" id="${id}_prom">0</div>
+  </div>`;
+}
+
+function buildCalRow(label,idPfx,i){
+  return`<div class="def-row-wrap">
+    <div style="display:grid;grid-template-columns:150px 1fr 1fr 90px;gap:6px;align-items:center;flex:1">
+      <span style="font-size:11px;font-weight:700;color:var(--text-2)">${label}</span>
+      <input class="field" id="${idPfx}_${i}_1" type="number" step="0.01" min="0" oninput="recalcAll()"/>
+      <input class="field" id="${idPfx}_${i}_2" type="number" step="0.01" min="0" oninput="recalcAll()"/>
+      <div class="cal-pct" id="${idPfx}_${i}_prom">0%</div>
+    </div>
+    <div class="def-foto-btn" onclick="triggerDefFoto('${idPfx}_${i}')" title="Agregar foto del defecto">📷</div>
+  </div>`;
+}
+
+function initDynamicRows(){
+  $('medCalRows').innerHTML=MED_CAL_ROWS.map(r=>buildMedRow(r.label,r.unit,r.id)).join('');
+  $('medRows').innerHTML=MED_ROWS.map(r=>buildMedRow(r.label,r.unit,r.id)).join('');
+  $('calRows').innerHTML=CAL_DEFECTOS.map((d,i)=>buildCalRow(d,'calD',i)).join('');
+  $('condBayasRows').innerHTML=COND_BAYAS.map((d,i)=>buildCalRow(d,'condB',i)).join('');
+  $('condRacimosRows').innerHTML=COND_RACIMOS.map((d,i)=>buildCalRow(d,'condR',i)).join('');
+}
+
+// ══════════════════════════════════════════════
+//  CÁLCULOS CORREGIDOS
+// ══════════════════════════════════════════════
+function getPesoNeto(caja){
+  // Caja A = 1, Caja B = 2
+  return Number($('pesoNeto_'+caja)?.value||0)||0;
+}
+function getPesoBaya(){
+  const a=Number($('pesoBaya_1')?.value||0);
+  const b=Number($('pesoBaya_2')?.value||0);
+  const vals=[a,b].filter(v=>v>0);
+  return vals.length?vals.reduce((x,y)=>x+y,0)/vals.length:0;
+}
+function getPesoCajaProm(){
+  const a=getPesoNeto(1),b=getPesoNeto(2);
+  const vals=[a,b].filter(v=>v>0);
+  return vals.length?vals.reduce((x,y)=>x+y,0)/vals.length:0;
+}
+
+function calcMedProm(id){
+  const v1=Number($(id+'_1')?.value||0),v2=Number($(id+'_2')?.value||0);
+  const vals=[v1,v2].filter(v=>v>0);
+  const p=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;
+  const el=$(id+'_prom');if(el)el.textContent=p?p.toFixed(2):'0';
+}
+
+// Calidad racimos (gr): % = (defecto_gr * 100) / peso_caja
+function calcCalPct(cajaIdx, valGr){
+  const pc=getPesoNeto(cajaIdx);
+  if(!pc||!valGr)return 0;
+  return(valGr*100)/pc;
+}
+
+// Condición bayas (u): % = (u * pesoBaya * 100) / peso_caja
+function calcCondBayaPct(cajaIdx, valU){
+  const pc=getPesoNeto(cajaIdx);
+  const pb=getPesoBaya();
+  if(!pc||!valU||!pb)return 0;
+  return(valU*pb*100)/pc;
+}
+
+// Condición racimos (gr): % = (defecto_gr * 100) / peso_baya
+function calcCondRacimoPct(valGr){
+  const pb=getPesoBaya();
+  if(!pb||!valGr)return 0;
+  return(valGr*100)/pb;
+}
+
+// Desgrane: % = (desgrane_gr * 100) / peso_prom_caja
+function calcDesgranePct(valGr){
+  const pc=getPesoCajaProm();
+  if(!pc||!valGr)return 0;
+  return(valGr*100)/pc;
+}
+
+function calcGroupPromCal(pfx,count,totEls){
+  let sumAll=0,n=0;
+  for(let i=0;i<count;i++){
+    const v1=Number($(`${pfx}_${i}_1`)?.value||0);
+    const v2=Number($(`${pfx}_${i}_2`)?.value||0);
+    const p1=calcCalPct(1,v1);
+    const p2=calcCalPct(2,v2);
+    const pts=[p1,p2].filter(v=>v>0);
+    const p=pts.length?pts.reduce((a,b)=>a+b,0)/pts.length:0;
+    const el=$(`${pfx}_${i}_prom`);if(el)el.textContent=p?p.toFixed(2)+'%':'0%';
+    sumAll+=p;if(p>0)n++;
+  }
+  if(totEls)totEls.forEach(id=>{const el=$(id);if(el)el.textContent=n?pct(sumAll/n):'0%';});
+  return n?sumAll/n:0;
+}
+
+function calcGroupPromCondBayas(pfx,count,totEls){
+  let sumAll=0,n=0;
+  for(let i=0;i<count;i++){
+    const v1=Number($(`${pfx}_${i}_1`)?.value||0);
+    const v2=Number($(`${pfx}_${i}_2`)?.value||0);
+    const p1=calcCondBayaPct(1,v1);
+    const p2=calcCondBayaPct(2,v2);
+    const pts=[p1,p2].filter(v=>v>0);
+    const p=pts.length?pts.reduce((a,b)=>a+b,0)/pts.length:0;
+    const el=$(`${pfx}_${i}_prom`);if(el)el.textContent=p?p.toFixed(2)+'%':'0%';
+    sumAll+=p;if(p>0)n++;
+  }
+  if(totEls)totEls.forEach(id=>{const el=$(id);if(el)el.textContent=n?pct(sumAll/n):'0%';});
+  return n?sumAll/n:0;
+}
+
+function calcGroupPromCondRacimos(pfx,count,totEls){
+  let sumAll=0,n=0;
+  for(let i=0;i<count;i++){
+    const v1=Number($(`${pfx}_${i}_1`)?.value||0);
+    const v2=Number($(`${pfx}_${i}_2`)?.value||0);
+    const p1=calcCondRacimoPct(v1);
+    const p2=calcCondRacimoPct(v2);
+    const pts=[p1,p2].filter(v=>v>0);
+    const p=pts.length?pts.reduce((a,b)=>a+b,0)/pts.length:0;
+    const el=$(`${pfx}_${i}_prom`);if(el)el.textContent=p?p.toFixed(2)+'%':'0%';
+    sumAll+=p;if(p>0)n++;
+  }
+  if(totEls)totEls.forEach(id=>{const el=$(id);if(el)el.textContent=n?pct(sumAll/n):'0%';});
+  return n?sumAll/n:0;
+}
+
+function calcDesgrane(){
+  ['desgCSem','desgSSem'].forEach(pfx=>{
+    const v1=Number($(pfx+'1')?.value||0),v2=Number($(pfx+'2')?.value||0);
+    const vals=[v1,v2].filter(v=>v>0);
+    const avgGr=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;
+    const p=calcDesgranePct(avgGr);
+    const el=$(pfx+'Prom');if(el)el.textContent=pct(p);
+  });
+}
+
+function calcPudricion(){
+  let hayRechazo=false;
+  // Ácida/Botrytis
+  const pA1=numVal('pudricionAcida1'),pA2=numVal('pudricionAcida2');
+  const totA=pA1+pA2;
+  const elA=$('pudAcidaTot');if(elA)elA.textContent=totA+' u';
+  if(totA>0)hayRechazo=true;
+  // Piel/Penicillium
+  const pP1=numVal('pielSuelta1'),pP2=numVal('pielSuelta2');
+  const totP=pP1+pP2;
+  const elP=$('pudPielTot');if(elP)elP.textContent=totP+' u';
+  if(totP>0)hayRechazo=true;
+  // General
+  const pG1=numVal('pudricionGen1'),pG2=numVal('pudricionGen2');
+  const totG=pG1+pG2;
+  const elG=$('pudGenTot');if(elG)elG.textContent=totG+' u';
+  if(totG>0)hayRechazo=true;
+
+  const banner=$('rechazoMuestraBanner');
+  if(banner){hayRechazo?show(banner):hide(banner);}
+
+  if(hayRechazo){
+    state.mueNotas.cal='4';state.mueNotas.cond='4';
+    const rs=$('resolucion');if(rs)rs.value='Rechazado';
+    renderNotaBtns();
+  }
+  return hayRechazo;
+}
+
+function recalcAll(){
+  // Actualizar promedios de mediciones
+  MED_CAL_ROWS.forEach(r=>calcMedProm(r.id));
+  MED_ROWS.forEach(r=>calcMedProm(r.id));
+
+  const totCal=calcGroupPromCal('calD',CAL_DEFECTOS.length,['totDefRProm']);
+  const totCondB=calcGroupPromCondBayas('condB',COND_BAYAS.length,['totCondBayasProm']);
+  const totCondR=calcGroupPromCondRacimos('condR',COND_RACIMOS.length,['totCondRacimosProm']);
+  calcDesgrane();
+  calcPudricion();
+
+  // Totales por columna calidad
+  ['1','2'].forEach(n=>{
+    let tot=0;
+    CAL_DEFECTOS.forEach((_,i)=>tot+=Number($('calD_'+i+'_'+n)?.value||0));
+    const el=$('totDefR'+n);if(el)el.textContent=tot.toFixed(1);
+  });
+
+  // Totales resumen
+  const elTR=$('totalDefRacimos');if(elTR)elTR.textContent=pct(totCal+totCondR);
+  const elTB=$('totalDefBayas');if(elTB)elTB.textContent=pct(totCondB);
+
+  // Asignar notas automáticas según tolerancia
+  asignarNotasAuto(totCal,totCondB+totCondR);
+}
+
+// ══════════════════════════════════════════════
+//  NOTAS AUTOMÁTICAS POR TOLERANCIA
+// ══════════════════════════════════════════════
+function asignarNotasAuto(pctCal, pctCond){
+  const tolKey=$('tolerancia')?.value||'';
+  const tol=TOLERANCIAS[tolKey]||TOLERANCIAS[''];
+
+  // Nota Calidad
+  let notaCal,notaCond,notaGen,resolucionAuto;
+  const hayPud=calcPudricion();
+
+  if(hayPud){
+    notaCal='4';notaCond='4';notaGen='X';resolucionAuto='Rechazado';
+  }else{
+    // Calidad
+    if(pctCal<=tol.cal_obs/2)notaCal='1';
+    else if(pctCal<=tol.cal_obs)notaCal='2';
+    else if(pctCal<=tol.cal_rej)notaCal='3';
+    else notaCal='4';
+    // Condición
+    if(pctCond<=tol.cond_obs/2)notaCond='1';
+    else if(pctCond<=tol.cond_obs)notaCond='2';
+    else if(pctCond<=tol.cond_rej)notaCond='3';
+    else notaCond='4';
+    // General
+    const maxNota=Math.max(Number(notaCal),Number(notaCond));
+    if(maxNota<=1)notaGen='A';
+    else if(maxNota<=2)notaGen='B';
+    else if(maxNota<=3)notaGen='C';
+    else notaGen='X';
+    // Resolución
+    if(maxNota>=4)resolucionAuto='Rechazado';
+    else if(maxNota>=3)resolucionAuto='Reproceso';
+    else resolucionAuto='Aprobado';
+  }
+
+  // Solo asignar si el usuario no ha tocado las notas manualmente
+  // (si están en null las asignamos automáticamente)
+  if(!state.mueNotas._manual){
+    state.mueNotas.cal=notaCal;
+    state.mueNotas.cond=notaCond;
+    state.mueNotas.gen=notaGen;
+    renderNotaBtns();
+    const rs=$('resolucion');if(rs&&!rs.value)rs.value=resolucionAuto;
+    // Mostrar info
+    const info=$('notaAutoInfo');
+    if(info){
+      const tolLabel=tolKey||'Estándar';
+      info.textContent=`✅ Notas automáticas (${tolLabel}): Cal ${pctCal.toFixed(1)}% → N${notaCal} | Cond ${pctCond.toFixed(1)}% → N${notaCond} | Gen: ${notaGen} | ${resolucionAuto}`;
+      show(info);
+    }
+  }
+}
+
+function triggerDefFoto(defId){
+  // Placeholder — en entorno real usaría input file
+  toast('Foto para: '+defId+' (funcionalidad de cámara disponible en app nativa)','info');
+}
+
+// ══════════════════════════════════════════════
+//  TOGGLE / NOTA BUTTONS
+// ══════════════════════════════════════════════
+function toggleBtn(btn){
+  const group=btn.dataset.group,val=btn.dataset.val;
+  const cur=state.mueToggles[group];
+  if(cur===val){state.mueToggles[group]=null;}else{state.mueToggles[group]=val;}
+  renderToggleBtns();
+}
+function renderToggleBtns(){
+  document.querySelectorAll('.toggle-btn').forEach(btn=>{
+    const group=btn.dataset.group,val=btn.dataset.val,active=state.mueToggles[group]===val;
+    btn.className='toggle-btn';
+    if(active){
+      const colorMap={buena:'green',bueno:'green',seco:'green',verde:'green',regul:'amber',leve:'amber',moder:'amber',malo:'red',severa:'red',sever:'red'};
+      btn.classList.add('active-'+(colorMap[val]||'green'));
+    }
+  });
+}
+function selNota(type,val){
+  // Al seleccionar manualmente, marcamos como manual para no sobrescribir
+  state.mueNotas._manual=true;
+  state.mueNotas[type]=state.mueNotas[type]===val?null:val;
+  renderNotaBtns();
+}
+function renderNotaBtns(){
+  ['1','2','3','4'].forEach(n=>{const el=$('notaCal'+n);if(el)el.className='nota-btn'+(state.mueNotas.cal==n?' sel-'+n:'');});
+  ['1','2','3','4'].forEach(n=>{const el=$('notaCond'+n);if(el)el.className='nota-btn'+(state.mueNotas.cond==n?' sel-'+n:'');});
+  ['A','B','C','X'].forEach(v=>{const el=$('notaGen'+v);if(el)el.className='nota-btn'+(state.mueNotas.gen==v?' sel-'+v:'');});
+}
+
+// ══════════════════════════════════════════════
+//  INFORME
+// ══════════════════════════════════════════════
+function renderInforme(){
+  const c=$('informeContent');
+  if(!c)return;
+
+  // Datos del formulario principal
+  const variedad=$('variedad')?.value||'—';
+  const exportador=$('exportador')?.value||'—';
+  const lote=$('lote')?.value||'—';
+  const fecha=fmtDate($('fechaInput')?.value||'');
+  const emba=$('emba')?.value||'—';
+  const cali=$('cali')?.value||'—';
+  const tipoInsp=$('tipoInsp')?.value||'—';
+  const tolerancia=$('tolerancia')?.value||'Estándar';
+  const packing=$('packing')?.value||'—';
+  const turno=$('turno')?.value||'—';
+  const cajas=$('cajas')?.value||'—';
+  const inspector=$('inspector')?.value||'—';
+  const temperatura=$('temperatura')?.value;
+  const termoId=$('termoId')?.value||'—';
+  const comentario=$('comentario')?.value||'';
+  const estadoLote=$('estadoLote')?.value||'';
+  const estadoRes=$('estado')?.value||'ok';
+  const notaCalPromedio=$('notaCalidad')?.value||'—';
+  const notaCondPromedio=$('notaCondicion')?.value||'—';
+  const notaGenPromedio=$('notaGeneral')?.value||'—';
+
+  // Recalc notas promedio en vivo
+  const NCs=[],NDs=[],NGs=[];
+  state.currentMuestras.forEach(m=>{if(m.notaCal)NCs.push(Number(m.notaCal));if(m.notaCond)NDs.push(Number(m.notaCond));if(m.notaGen&&!isNaN(Number(m.notaGen)))NGs.push(Number(m.notaGen));});
+  const avg=a=>a.length?(a.reduce((s,v)=>s+v,0)/a.length).toFixed(1):'—';
+  const pNC=avg(NCs),pND=avg(NDs),pNG=NGs.length?(NGs.reduce((s,v)=>s+v,0)/NGs.length).toFixed(1):(state.currentMuestras.some(m=>m.notaGen)?state.currentMuestras.find(m=>m.notaGen)?.notaGen:'—');
+  const hayRechazo=state.currentMuestras.some(m=>m.esRechazo)||estadoRes==='rej';
+
+  // Resultado label
+  const resMap={ok:'✅ APROBADO',obs:'⚠️ CON OBSERVACIÓN',rej:'⛔ RECHAZADO'};
+  const resKey=hayRechazo?'rej':estadoRes;
+  const resLabel=resMap[resKey]||'—';
+
+  // Nota color helper
+  const nc=v=>{if(!v||v==='—')return'na';const n=Number(v);if(n<=2)return'1';if(n===3)return'3';if(n>=4)return'4';return'na';};
+  const nca=v=>{if(!v||v==='—')return'na';if(v==='A'||v==='B')return v;if(v==='C')return'C';if(v==='X')return'X';return'na';};
+
+  // Fecha impresión
+  const ahora=new Date();
+  const fechaImp=`${ahora.getDate().toString().padStart(2,'0')}/${(ahora.getMonth()+1).toString().padStart(2,'0')}/${ahora.getFullYear()} ${ahora.getHours().toString().padStart(2,'0')}:${ahora.getMinutes().toString().padStart(2,'0')}`;
+
+  // Muestras detalle
+  const muestrasHTML=state.currentMuestras.length===0
+    ?`<div class="empty-state" style="padding:30px"><div class="empty-icon">🔬</div><strong>Sin muestras registradas</strong><p>Agrega muestras en la pestaña Muestras para ver el informe completo.</p></div>`
+    :state.currentMuestras.map((m,i)=>{
+      const esR=m.esRechazo;
+      // Mediciones
+      const medRows=MED_ROWS.map(r=>{
+        const v1=m['med_'+r.id+'_1']||'—';
+        const v2=m['med_'+r.id+'_2']||'—';
+        const both=[v1,v2].filter(x=>x!=='—').map(Number).filter(x=>!isNaN(x));
+        const prom=both.length?((both.reduce((a,b)=>a+b,0)/both.length).toFixed(1)):'—';
+        return`<tr><td>${r.label} <span style="font-size:10px;color:var(--text-3)">(${r.unit})</span></td><td style="text-align:center">${v1}</td><td style="text-align:center">${v2}</td><td style="text-align:center;font-weight:700;color:var(--blue)">${prom}</td></tr>`;
+      }).join('');
+      // Brix
+      const brixRows=MED_CAL_ROWS.map(r=>{
+        const v1=m['med_'+r.id+'_1']||'—';
+        const v2=m['med_'+r.id+'_2']||'—';
+        const both=[v1,v2].filter(x=>x!=='—').map(Number).filter(x=>!isNaN(x));
+        const prom=both.length?((both.reduce((a,b)=>a+b,0)/both.length).toFixed(1)):'—';
+        return`<tr><td>${r.label} <span style="font-size:10px;color:var(--text-3)">(${r.unit})</span></td><td style="text-align:center">${v1}</td><td style="text-align:center">${v2}</td><td style="text-align:center;font-weight:700;color:var(--blue)">${prom}</td></tr>`;
+      }).join('');
+      // Defectos calidad
+      const calRows=CAL_DEFECTOS.map((d,idx)=>{
+        const v1=Number(m['calD_'+idx+'_1']||0);
+        const v2=Number(m['calD_'+idx+'_2']||0);
+        if(!v1&&!v2)return'';
+        return`<tr><td>${d}</td><td style="text-align:center">${v1||'—'}</td><td style="text-align:center">${v2||'—'}</td></tr>`;
+      }).filter(Boolean).join('');
+      // Defectos condición bayas
+      const condBRows=COND_BAYAS.map((d,idx)=>{
+        const v1=Number(m['condB_'+idx+'_1']||0);
+        const v2=Number(m['condB_'+idx+'_2']||0);
+        if(!v1&&!v2)return'';
+        return`<tr><td>${d}</td><td style="text-align:center">${v1||'—'}</td><td style="text-align:center">${v2||'—'}</td></tr>`;
+      }).filter(Boolean).join('');
+      // Defectos condición racimos
+      const condRRows=COND_RACIMOS.map((d,idx)=>{
+        const v1=Number(m['condR_'+idx+'_1']||0);
+        const v2=Number(m['condR_'+idx+'_2']||0);
+        if(!v1&&!v2)return'';
+        return`<tr><td>${d}</td><td style="text-align:center">${v1||'—'}</td><td style="text-align:center">${v2||'—'}</td></tr>`;
+      }).filter(Boolean).join('');
+      // Pudrición
+      const pudRows=[
+        ['Pudrición Ácida',m.pudricionAcida1,m.pudricionAcida2],
+        ['Piel Suelta',m.pielSuelta1,m.pielSuelta2],
+        ['Pudrición General',m.pudricionGen1,m.pudricionGen2]
+      ].filter(r=>Number(r[1]||0)||Number(r[2]||0))
+       .map(r=>`<tr style="background:var(--red-light)"><td><strong>${r[0]}</strong></td><td style="text-align:center;color:var(--red);font-weight:700">${r[1]||'—'}</td><td style="text-align:center;color:var(--red);font-weight:700">${r[2]||'—'}</td></tr>`).join('');
+
+      const notaCalC=nc(m.notaCal);
+      const notaCondC=nc(m.notaCond);
+      const notaGenC=nca(m.notaGen);
+
+      return`
+      <div class="informe-muestra-card">
+        <div class="informe-muestra-head" style="${esR?'background:var(--red-light);border-bottom-color:var(--red)':''}">
+          <div class="informe-muestra-title">${esR?'⛔ ':'🔬 '}Muestra ${i+1}${m.pallet?` — Pallet ${m.pallet}`:''}${m.mCalibre?` · ${m.mCalibre}`:''}${m.fechaEmb?` · ${fmtDate(m.fechaEmb)}`:''}${m.hora1?` · ${m.hora1}hs`:''}</div>
+          <div class="informe-nota-bar">
+            <div>
+              <div style="font-size:9px;font-weight:700;color:var(--text-3);text-transform:uppercase;margin-bottom:2px">Calidad</div>
+              <div class="informe-nota informe-nota-${notaCalC}">${m.notaCal||'—'}</div>
+            </div>
+            <div>
+              <div style="font-size:9px;font-weight:700;color:var(--text-3);text-transform:uppercase;margin-bottom:2px">Condición</div>
+              <div class="informe-nota informe-nota-${notaCondC}">${m.notaCond||'—'}</div>
+            </div>
+            <div>
+              <div style="font-size:9px;font-weight:700;color:var(--text-3);text-transform:uppercase;margin-bottom:2px">General</div>
+              <div class="informe-nota informe-nota-${notaGenC}">${m.notaGen||'—'}</div>
+            </div>
+            <div style="margin-left:8px">
+              <div style="font-size:9px;font-weight:700;color:var(--text-3);text-transform:uppercase;margin-bottom:2px">Resolución</div>
+              <div style="font-size:12px;font-weight:700;color:${m.resolucion==='Rechazado'?'var(--red)':m.resolucion?'var(--green)':'var(--text-3)'}">${m.resolucion||'—'}</div>
+            </div>
+          </div>
+        </div>
+        <div class="informe-muestra-body">
+          <!-- Trazabilidad -->
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;font-size:11.5px">
+            ${m.plu1||m.plu2?`<div><span style="color:var(--text-3);font-size:10px;font-weight:700;text-transform:uppercase">PLU</span><br><strong>${[m.plu1,m.plu2].filter(Boolean).join(' / ')||'—'}</strong></div>`:''}
+            ${m.linea1||m.linea2?`<div><span style="color:var(--text-3);font-size:10px;font-weight:700;text-transform:uppercase">Línea</span><br><strong>${[m.linea1,m.linea2].filter(Boolean).join(' / ')||'—'}</strong></div>`:''}
+            ${m.emb1||m.emb2?`<div><span style="color:var(--text-3);font-size:10px;font-weight:700;text-transform:uppercase">Embaladora</span><br><strong>${[m.emb1,m.emb2].filter(Boolean).join(' / ')||'—'}</strong></div>`:''}
+            ${m.sel1||m.sel2?`<div><span style="color:var(--text-3);font-size:10px;font-weight:700;text-transform:uppercase">Seleccionadora</span><br><strong>${[m.sel1,m.sel2].filter(Boolean).join(' / ')||'—'}</strong></div>`:''}
+          </div>
+          <!-- Mediciones -->
+          ${medRows||brixRows?`
+          <div style="font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">Mediciones</div>
+          <table class="informe-defect-table" style="margin-bottom:10px">
+            <thead><tr><th>Parámetro</th><th>Caja A</th><th>Caja B</th><th>Promedio</th></tr></thead>
+            <tbody>${brixRows}${medRows}</tbody>
+          </table>`:''}
+          <!-- Defectos calidad -->
+          ${calRows?`
+          <div style="font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">Defectos de Calidad (g)</div>
+          <table class="informe-defect-table" style="margin-bottom:10px">
+            <thead><tr><th>Defecto</th><th>Caja A</th><th>Caja B</th></tr></thead>
+            <tbody>${calRows}</tbody>
+          </table>`:'<div style="font-size:11px;color:var(--text-3);margin-bottom:8px">Sin defectos de calidad registrados.</div>'}
+          <!-- Defectos condición -->
+          ${condBRows||condRRows?`
+          <div style="font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">Defectos de Condición</div>
+          <table class="informe-defect-table" style="margin-bottom:10px">
+            <thead><tr><th>Defecto</th><th>Caja A</th><th>Caja B</th></tr></thead>
+            <tbody>${condBRows}${condRRows}</tbody>
+          </table>`:'<div style="font-size:11px;color:var(--text-3);margin-bottom:8px">Sin defectos de condición registrados.</div>'}
+          <!-- Pudrición -->
+          ${pudRows?`
+          <div style="font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">⛔ Pudrición / Causal de Rechazo</div>
+          <table class="informe-defect-table" style="margin-bottom:10px">
+            <thead><tr><th>Defecto</th><th>Caja A</th><th>Caja B</th></tr></thead>
+            <tbody>${pudRows}</tbody>
+          </table>`:''}
+          <!-- Observación muestra -->
+          ${m.obsMustra?`<div style="font-size:11px;background:#f8fafc;border-left:3px solid var(--border);padding:6px 10px;border-radius:0 4px 4px 0;margin-top:4px"><strong>Obs.:</strong> ${m.obsMustra}</div>`:''}
+        </div>
+      </div>`;
+    }).join('');
+
+  c.innerHTML=`
+  <div class="informe-wrap">
+    <!-- Encabezado -->
+    <div class="informe-header">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div class="informe-logo">QC</div>
+        <div>
+          <div class="informe-title">Informe de Inspección QC</div>
+          <div class="informe-sub">${tipoInsp} · ${variedad} · ${exportador}</div>
+        </div>
+      </div>
+      <div class="informe-meta">
+        <div>Fecha inspección: <strong style="color:#fff">${fecha}</strong></div>
+        <div>Generado: ${fechaImp}</div>
+        <div>Inspector: <strong style="color:#fff">${inspector}</strong></div>
+      </div>
+    </div>
+
+    <!-- Resultado global -->
+    <div class="informe-resultado ${resKey}">${resLabel}</div>
+
+    <!-- Notas promedio -->
+    <div class="informe-resumen-notas">
+      <div class="informe-resumen-nota-card cal">
+        <div class="nota-big" style="color:${Number(pNC)>=4?'var(--red)':Number(pNC)>=3?'var(--amber)':'var(--blue)'}">${pNC}</div>
+        <div class="nota-lbl" style="color:var(--blue)">Nota Calidad</div>
+        <div style="font-size:10px;color:var(--text-3);margin-top:2px">Promedio muestras</div>
+      </div>
+      <div class="informe-resumen-nota-card cond">
+        <div class="nota-big" style="color:${Number(pND)>=4?'var(--red)':Number(pND)>=3?'var(--amber)':'var(--green)'}">${pND}</div>
+        <div class="nota-lbl" style="color:var(--green)">Nota Condición</div>
+        <div style="font-size:10px;color:var(--text-3);margin-top:2px">Promedio muestras</div>
+      </div>
+      <div class="informe-resumen-nota-card gen">
+        <div class="nota-big" style="color:var(--text)">${pNG}</div>
+        <div class="nota-lbl">General</div>
+        <div style="font-size:10px;color:var(--text-3);margin-top:2px">Promedio muestras</div>
+      </div>
+    </div>
+
+    <!-- Info del lote -->
+    <div class="informe-section">
+      <div class="informe-section-head">📦 Información del Lote</div>
+      <div class="informe-section-body" style="padding:0">
+        <div class="informe-grid">
+          <div class="informe-kv"><div class="informe-kv-label">Variedad</div><div class="informe-kv-val">${variedad}</div></div>
+          <div class="informe-kv"><div class="informe-kv-label">Exportador</div><div class="informe-kv-val">${exportador}</div></div>
+          <div class="informe-kv"><div class="informe-kv-label">Lote / Ref.</div><div class="informe-kv-val">${lote}</div></div>
+          <div class="informe-kv"><div class="informe-kv-label">Embalaje</div><div class="informe-kv-val">${emba}</div></div>
+          <div class="informe-kv"><div class="informe-kv-label">Calibre</div><div class="informe-kv-val">${cali}</div></div>
+          <div class="informe-kv"><div class="informe-kv-label">Tolerancia</div><div class="informe-kv-val">${tolerancia}</div></div>
+          <div class="informe-kv"><div class="informe-kv-label">Packing</div><div class="informe-kv-val">${packing}</div></div>
+          <div class="informe-kv"><div class="informe-kv-label">Turno</div><div class="informe-kv-val">${turno}</div></div>
+          <div class="informe-kv"><div class="informe-kv-label">Cajas Lote</div><div class="informe-kv-val">${cajas}</div></div>
+          <div class="informe-kv"><div class="informe-kv-label">Temperatura</div><div class="informe-kv-val">${temperatura?temperatura+'°C':'—'}</div></div>
+          <div class="informe-kv"><div class="informe-kv-label">Termo #</div><div class="informe-kv-val">${termoId}</div></div>
+          <div class="informe-kv"><div class="informe-kv-label">N° Muestras</div><div class="informe-kv-val">${state.currentMuestras.length}</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Muestras -->
+    <div class="informe-section">
+      <div class="informe-section-head">🔬 Detalle de Muestras</div>
+      <div class="informe-section-body">${muestrasHTML}</div>
+    </div>
+
+    <!-- Comentario -->
+    ${comentario?`
+    <div class="informe-section">
+      <div class="informe-section-head">💬 Comentario del Inspector</div>
+      <div class="informe-section-body" style="font-size:13px;line-height:1.6">${comentario}</div>
+    </div>`:''}
+
+    <!-- Firma -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px">
+      <div style="border-top:2px solid var(--border);padding-top:8px;text-align:center">
+        <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;font-weight:700">${inspector||'Inspector QC'}</div>
+        <div style="font-size:10px;color:var(--text-3);margin-top:2px">Inspector responsable</div>
+      </div>
+      <div style="border-top:2px solid var(--border);padding-top:8px;text-align:center">
+        <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;font-weight:700">V°B° Jefe QC</div>
+        <div style="font-size:10px;color:var(--text-3);margin-top:2px">Aprobación</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function printInforme(){
+  renderInforme();
+  const contenido=$('informeContent').innerHTML;
+  const win=window.open('','_blank','width=900,height=700');
+  win.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"/><title>Informe QC</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}body{font-family:'DM Sans',sans-serif;font-size:13px;color:#0f172a;padding:24px}
+    :root{--bg:#f0f4f9;--surface:#fff;--blue:#2563eb;--blue-dark:#1d4ed8;--blue-light:#dbeafe;--blue-mid:#93c5fd;--green:#16a34a;--green-light:#dcfce7;--amber:#d97706;--amber-light:#fef3c7;--red:#dc2626;--red-light:#fee2e2;--border:#e2e8f0;--text:#0f172a;--text-2:#475569;--text-3:#94a3b8;--r:14px;--r-sm:10px;--r-lg:20px;--steel:#3b5c8a}
+    ${document.querySelector('style').textContent}
+  </style></head><body>${contenido}</body></html>`);
+  win.document.close();win.focus();
+  setTimeout(()=>{win.print();},600);
+}
+
+
+window.editRecord=id=>showFormModal(id);
+window.confirmDelete=function(id){state.deleteTarget=id;show($('deleteModal'));};
+function closeDeleteModal(){hide($('deleteModal'));state.deleteTarget=null;}
+$('confirmDeleteBtn').addEventListener('click',()=>{
+  if(!state.deleteTarget)return;
+  state.data.records=state.data.records.filter(r=>r.id!==state.deleteTarget);
+  saveData();updateStats();renderTable();closeDeleteModal();toast('Registro eliminado','info');
+});
+
+// ══════════════════════════════════════════════
+//  EXPORT
+// ══════════════════════════════════════════════
+$('exportToggle').addEventListener('click',e=>{e.stopPropagation();$('exportDropdown').classList.toggle('hidden');});
+document.addEventListener('click',()=>{const el=$('exportDropdown');if(el&&!el.classList.contains('hidden'))hide(el);});
+function exportJSON(){dlBlob(new Blob([JSON.stringify(state.data,null,2)],{type:'application/json'}),'qc-backup.json');toast('JSON exportado');}
+function exportCSV(){
+  const rows=getFilteredRows();if(!rows.length){toast('Sin datos','error');return;}
+  const headers=['fecha','variedad','exportador','lote','emba','cali','estado'];
+  const csv=[headers.join(','),...rows.map(r=>headers.map(h=>JSON.stringify(r[h]||'')).join(','))].join('\n');
+  dlBlob(new Blob([csv],{type:'text/csv'}),'qc-export.csv');toast('CSV exportado');
+}
+function exportTXT(){
+  const rows=getFilteredRows();if(!rows.length){toast('Sin datos','error');return;}
+  const body=rows.map((r,i)=>`[${i+1}] ${fmtDate(r.fecha)} | ${r.variedad} | ${r.exportador||'—'} | Lote: ${r.lote||'—'} | Muestras: ${(r.muestras||[]).length} | Estado: ${r.estadoLote}`).join('\n');
+  dlBlob(new Blob([`QC QUALITY - Reporte\n${'─'.repeat(50)}\n${body}`],{type:'text/plain'}),'qc-reporte.txt');toast('TXT exportado');
+}
+function getFilteredRows(){return state.data.records.filter(r=>r.zoneId===state.session.zoneId&&r.producerId===state.session.producerId&&r.moduleId===state.session.moduleId&&r.submenuId===state.session.submenuId);}
+function dlBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);}
+
+// ══════════════════════════════════════════════
+//  STATS
+// ══════════════════════════════════════════════
+function updateStats(){
+  $('statRecords').textContent=state.data.records.length;
+  $('statZones').textContent=state.data.zones.length;
+  $('statProducers').textContent=state.data.producers.length;
+  $('statSession').textContent=state.sessionCount;
+}
+function renderAll(){updateStats();renderSideSelects();renderMenuTree();updateContextBar();renderWizard();renderTable();}
+
+// ══════════════════════════════════════════════
+//  KEYBOARD / CLICK OUTSIDE
+// ══════════════════════════════════════════════
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeFormModal();closeMuestraModal();closeDeleteModal();}});
+$('formModal').addEventListener('click',e=>{if(e.target===$('formModal'))closeFormModal();});
+$('muestraModal').addEventListener('click',e=>{if(e.target===$('muestraModal'))closeMuestraModal();});
+$('deleteModal').addEventListener('click',e=>{if(e.target===$('deleteModal'))closeDeleteModal();});
+
+// ══════════════════════════════════════════════
+//  CONTROL DE PESO
+// ══════════════════════════════════════════════
+let pesoData=[];
+
+function generarGridPeso(){
+  const n=Math.min(50,Math.max(1,parseInt($('numCajasPeso')?.value||10)));
+  const grid=$('gridPeso');
+  if(!grid)return;
+  // Mantener valores ya ingresados
+  const vals=pesoData.slice();
+  pesoData=[];
+  grid.innerHTML='';
+  for(let i=0;i<n;i++){
+    const prev = vals[i] || '';
+    const div = document.createElement('div');
+    div.style.cssText='display:flex;flex-direction:column;gap:3px;align-items:center';
+
+    const labelEl = document.createElement('div');
+    labelEl.style.cssText='font-size:10px;font-weight:700;color:var(--text-3)';
+    labelEl.textContent = `Caja ${i+1}`;
+
+    const input = document.createElement('input');
+    input.type = 'number';
+    input.step = '0.1';
+    input.min = '0';
+    input.value = prev;
+    input.id = `cajaPeso_${i}`;
+    input.style.cssText = 'width:100%;padding:6px;border:1.5px solid var(--border);border-radius:6px;font-size:12px;font-weight:700;text-align:center';
+    input.oninput = calcularPesos;
+    input.placeholder = 'gr';
+
+    const status = document.createElement('div');
+    status.id = `cajaPesoSt_${i}`;
+    status.style.cssText = 'font-size:9px;font-weight:700;color:var(--text-3)';
+    status.textContent = '—';
+
+    div.appendChild(labelEl);
+    div.appendChild(input);
+    div.appendChild(status);
+
+    grid.appendChild(div);
+    pesoData.push(prev);
+  }
+  calcularPesos();
+}
+
+function calcularPesos(){
+  const n=Math.min(50,Math.max(1,parseInt($('numCajasPeso')?.value||10)));
+  const rotulado=parseFloat($('pesoRofuladoCtrl')?.value||8200);
+  const tol=parseFloat($('toleranciaPeso')?.value||100);
+  const min_ok=rotulado-tol, max_ok=rotulado+tol;
+  const vals=[];
+  for(let i=0;i<n;i++){
+    const v=parseFloat($('cajaPeso_'+i)?.value||'');
+    if(!isNaN(v)&&v>0)vals.push({v,i});
+  }
+  if(!vals.length){
+    ['promedioPeso','maxPeso','minPeso','rangoPeso'].forEach(id=>{const e=$(id);if(e)e.textContent='—';});
+    ['cajasOk','cajasBajo','cajasSobre'].forEach(id=>{const e=$(id);if(e)e.textContent='0';});
+    ['cajasOkPct','cajasBajoPct','cajasSobrePct'].forEach(id=>{const e=$(id);if(e)e.textContent='0%';});
+    const b=$('barraDistribucion');
+    if(b)b.innerHTML='<div style="flex:1;background:#e2e8f0;border-radius:6px;display:grid;place-items:center;font-size:11px;color:var(--text-3)">Sin datos</div>';
+    return;
+  }
+  const nums=vals.map(x=>x.v);
+  const prom=nums.reduce((a,b)=>a+b,0)/nums.length;
+  const mx=Math.max(...nums), mn=Math.min(...nums);
+  const rango=mx-mn;
+  const ok=vals.filter(x=>x.v>=min_ok&&x.v<=max_ok).length;
+  const bajo=vals.filter(x=>x.v<min_ok).length;
+  const sobre=vals.filter(x=>x.v>max_ok).length;
+  const tot=vals.length;
+
+  // Actualizar resumen
+  if($('promedioPeso'))$('promedioPeso').textContent=prom.toFixed(1);
+  if($('maxPeso'))$('maxPeso').textContent=mx.toFixed(1);
+  if($('minPeso'))$('minPeso').textContent=mn.toFixed(1);
+  if($('rangoPeso'))$('rangoPeso').textContent=rango.toFixed(1);
+  if($('cajasOk'))$('cajasOk').textContent=ok;
+  if($('cajasBajo'))$('cajasBajo').textContent=bajo;
+  if($('cajasSobre'))$('cajasSobre').textContent=sobre;
+  if($('cajasOkPct'))$('cajasOkPct').textContent=((ok/tot)*100).toFixed(1)+'%';
+  if($('cajasBajoPct'))$('cajasBajoPct').textContent=((bajo/tot)*100).toFixed(1)+'%';
+  if($('cajasSobrePct'))$('cajasSobrePct').textContent=((sobre/tot)*100).toFixed(1)+'%';
+
+  // Colorear cada caja
+  for(let i=0;i<n;i++){
+    const inp=$('cajaPeso_'+i);
+    const st=$('cajaPesoSt_'+i);
+    const v=parseFloat(inp?.value||'');
+    if(isNaN(v)||v===0){if(inp)inp.style.borderColor='var(--border)';if(st)st.textContent='—';continue;}
+    if(v<min_ok){inp.style.borderColor='#dc2626';inp.style.background='#fff5f5';if(st){st.textContent='BAJO';st.style.color='#dc2626';}}
+    else if(v>max_ok){inp.style.borderColor='#d97706';inp.style.background='#fffbeb';if(st){st.textContent='SOBRE';st.style.color='#d97706';}}
+    else{inp.style.borderColor='#16a34a';inp.style.background='#f0fdf4';if(st){st.textContent='OK';st.style.color='#16a34a';}}
+  }
+
+  // Barra distribución
+  const b=$('barraDistribucion');
+  if(b&&tot>0){
+    const pB=(bajo/tot)*100, pO=(ok/tot)*100, pS=(sobre/tot)*100;
+    b.innerHTML=`
+      ${bajo>0?`<div style="flex:${pB};background:#dc2626;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;min-width:20px">${bajo}</div>`:''}
+      ${ok>0?`<div style="flex:${pO};background:#16a34a;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;min-width:20px">${ok}</div>`:''}
+      ${sobre>0?`<div style="flex:${pS};background:#d97706;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;min-width:20px">${sobre}</div>`:''}`;
+  }
+}
+
+function limpiarPesos(){
+  const n=Math.min(50,Math.max(1,parseInt($('numCajasPeso')?.value||10)));
+  for(let i=0;i<n;i++){
+    const inp=$('cajaPeso_'+i);
+    if(inp){inp.value='';inp.style.borderColor='var(--border)';inp.style.background='';}
+    const st=$('cajaPesoSt_'+i);if(st){st.textContent='—';st.style.color='';}
+  }
+  calcularPesos();
+}
+
+function getPesoDataToSave(){
+  const n=Math.min(50,Math.max(1,parseInt($('numCajasPeso')?.value||10)));
+  const vals=[];
+  for(let i=0;i<n;i++){vals.push($('cajaPeso_'+i)?.value||'');}
+  return{
+    numCajas:n,
+    pesoRotulado:$('pesoRofuladoCtrl')?.value||'',
+    tolerancia:$('toleranciaPeso')?.value||'',
+    pesos:vals,
+    promedio:$('promedioPeso')?.textContent||'',
+    maximo:$('maxPeso')?.textContent||'',
+    minimo:$('minPeso')?.textContent||'',
+    cajasOk:$('cajasOk')?.textContent||'0',
+    cajasBajo:$('cajasBajo')?.textContent||'0',
+    cajasSobre:$('cajasSobre')?.textContent||'0'
+  };
+}
+
+// ══════════════════════════════════════════════
+//  FRUTA COMERCIAL
+// ══════════════════════════════════════════════
+const DEFECTOS_COMERCIAL={
+  citrico:['Golpe','Daño tierra / espina','Oleocelosis','Blando / desgarro','Pudrición','Pitting','Herrida abierta','Daño por helada','Machucón','Russet','Deformes','Manchas','Verde','Precalibre','Sobrecalibre','Fumagina','Otros'],
+  manzana:['Golpe','Pudrición','Herida abierta','Daño insecto','Machucón','Bitter pit','Colapso interno','Russet','Manchas','Roce','Bajo calibre','Sobre calibre','Deformes','Fumagina','Otros'],
+  cereza:['Pudrición','Partidura','Machucón','Deshidratación','Pitting','Media luna','Sobremaduro','Daño insecto','Bajo color','Deformes','Otros'],
+  palta:['Pudrición','Daño trips','Machucón','Deshidratación','Herida abierta','Mancha','Bajo calibre','Sobre calibre','Russet','Vaso loco','Otros']
+};
+
+function getFruitTypeComercial(){
+  const mod=state.data.menus.find(m=>m.id===state.session.moduleId);
+  const ft=mod?.fruitType||mod?.label?.toLowerCase()||'';
+  if(ft.includes('citric')||ft.includes('clement')||ft.includes('mand')||ft.includes('lim')||ft.includes('naran')||mod?.label==='Clementina')return'citrico';
+  if(ft.includes('manz')||mod?.label==='Manzanas')return'manzana';
+  if(ft.includes('cerez')||mod?.label==='Cerezas')return'cereza';
+  if(ft.includes('palt')||mod?.label==='Paltas')return'palta';
+  return null;
+}
+
+function initComercial(){
+  const tipo=getFruitTypeComercial();
+  const noDisp=$('comercialNoDisponible');
+  const content=$('comercialContent');
+  if(!tipo){
+    if(noDisp)show(noDisp);if(content)hide(content);return;
+  }
+  if(noDisp)hide(noDisp);if(content)show(content);
+  const head=$('comercialHead');
+  const icons={citrico:'🍊',manzana:'🍎',cereza:'🍒',palta:'🥑'};
+  if(head)head.textContent=`${icons[tipo]||'🍎'} Registro Fruta Comercial — ${tipo.charAt(0).toUpperCase()+tipo.slice(1)}`;
+  const defectos=DEFECTOS_COMERCIAL[tipo]||[];
+  const rows=$('comercialDefectosRows');
+  if(!rows)return;
+  rows.innerHTML=defectos.map((d,i)=>`
+    <div style="display:grid;grid-template-columns:1fr 100px 80px;gap:6px;align-items:center;margin-bottom:5px">
+      <span style="font-size:12px;font-weight:600;color:var(--text-2)">${d}</span>
+      <input type="number" class="field" id="comDef_${i}" min="0" step="1" placeholder="0" oninput="calcularComercial()" style="text-align:center"/>
+      <div class="cal-pct" id="comDefPct_${i}" style="font-size:11px">0%</div>
+    </div>`).join('');
+  calcularComercial();
+}
+
+function calcularComercial(){
+  const tipo=getFruitTypeComercial();if(!tipo)return;
+  const defectos=DEFECTOS_COMERCIAL[tipo]||[];
+  const total=parseFloat($('totalFrutaComercial')?.value||100)||100;
+  const exportable=parseFloat($('frutaExportable')?.value||0)||0;
+  let maxU=0, maxNombre='—';
+
+  defectos.forEach((d,i)=>{
+    const v=parseFloat($('comDef_'+i)?.value||0)||0;
+    const pct=total>0?((v/total)*100).toFixed(1)+'%':'0%';
+    const el=$('comDefPct_'+i);if(el)el.textContent=pct;
+    if(v>maxU){maxU=v;maxNombre=d;}
+  });
+
+  const pctExp=total>0?((exportable/total)*100).toFixed(1):'—';
+  const pctCom=total>0?(((total-exportable)/total)*100).toFixed(1):'—';
+
+  if($('pctExportable'))$('pctExportable').textContent=pctExp!=='—'?pctExp+'%':'—';
+  if($('pctComercial'))$('pctComercial').textContent=pctCom!=='—'?pctCom+'%':'—';
+  if($('defectoPrincipal'))$('defectoPrincipal').textContent=maxU>0?maxNombre:'—';
+
+  // Barra
+  const b=$('barraComercial');
+  if(b&&total>0&&exportable>=0){
+    const pE=(exportable/total)*100;
+    const pC=100-pE;
+    b.innerHTML=`
+      ${pE>0?`<div style="flex:${pE};background:#16a34a;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff">${pE.toFixed(0)}%</div>`:''}
+      ${pC>0?`<div style="flex:${pC};background:#dc2626;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff">${pC.toFixed(0)}%</div>`:''}`;
+  }
+}
+
+function getComercialDataToSave(){
+  const tipo=getFruitTypeComercial();if(!tipo)return null;
+  const defectos=DEFECTOS_COMERCIAL[tipo]||[];
+  const vals={};
+  defectos.forEach((d,i)=>{vals[d]=$('comDef_'+i)?.value||'0';});
+  return{
+    tipo,
+    totalFruta:$('totalFrutaComercial')?.value||'',
+    frutaExportable:$('frutaExportable')?.value||'',
+    pctExportable:$('pctExportable')?.textContent||'',
+    pctComercial:$('pctComercial')?.textContent||'',
+    defectoPrincipal:$('defectoPrincipal')?.textContent||'',
+    defectos:vals
+  };
+}
+
+// ══════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════
+initDynamicRows();
+generarGridPeso();
+</script>
+</body>
+</html>

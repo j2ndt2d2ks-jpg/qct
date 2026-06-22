@@ -1,0 +1,20 @@
+@echo off
+REM Start the QC-enhanced-v4 server
+echo Starting QC-enhanced-v4 server...
+
+REM Insert the command that starts your server here
+your_server_start_command_here
+
+REM Check if the server started successfully
+if %ERRORLEVEL% neq 0 (
+    echo Error: Server failed to start.
+    pause
+    exit /b %ERRORLEVEL%
+)
+
+REM Open browser to the server's URL
+echo Opening browser...
+start http://localhost:your_server_port_here
+
+echo Server started successfully and browser opened.
+pause

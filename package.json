@@ -1,0 +1,32 @@
+{
+  "name": "qc-quality-app",
+  "version": "4.3.0",
+  "description": "QC Quality Control System v4.3 - Backend API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "QC",
+    "Quality",
+    "Control",
+    "Grapes",
+    "Inspection"
+  ],
+  "author": "PETER8726",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jwt-simple": "^0.5.6",
+    "multer": "^1.4.5-lts.1",
+    "socket.io": "^4.8.3",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}

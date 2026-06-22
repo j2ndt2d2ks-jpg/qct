@@ -1,0 +1,497 @@
+Mecanografía: <!-- QC QUALITY v5.1 - TOLERANCIAS POR DEFECTOS INDIVIDUALES -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QC QUALITY v5.1 - Tolerancias por Defectos</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+font-family: 'DM Sans', sans-serif;
+background: #f0f4f9;
+color: #0f172a;
+font-size: 14px;
+line-height: 1.5;
+}
+
+.app { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+.topbar {
+flex-shrink: 0;
+padding: 12px 20px;
+background: #0f172a;
+border-bottom: 1px solid #1e293b;
+color: #fff;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.topbar-title { font-size: 16px; font-weight: 800; }
+.topbar-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+
+.body { flex: 1; display: flex; overflow: hidden; }
+.sidebar {
+width: 200px;
+background: #fff;
+border-right: 1px solid #e2e8f0;
+padding: 12px;
+overflow-y: auto;
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.nav-btn {
+width: 100%;
+text-align: left;
+padding: 10px 12px;
+border: none;
+background: transparent;
+cursor: pointer;
+border-radius: 8px;
+font-weight: 600;
+font-size: 13px;
+color: #475569;
+transition: .15s;
+}
+.nav-btn:hover { background: #f0f4f9; color: #0f172a; }
+.nav-btn.active { background: #dbeafe; color: #2563eb; }
+
+.main {
+flex: 1;
+overflow-y: auto;
+padding: 20px;
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+
+.card {
+background: #fff;
+border: 1px solid #e2e8f0;
+border-radius: 12px;
+overflow: hidden;
+box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+.card-head {
+padding: 14px 18px;
+background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+border-bottom: 1px solid #e2e8f0;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.card-title { font-size: 14px; font-weight: 800; }
+.card-body { padding: 16px 18px; }
+
+.btn {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 8px 14px;
+border: none;
+border-radius: 8px;
+font-weight: 700;
+font-size: 12px;
+cursor: pointer;
+transition: .15s;
+}
+
+.btn-primary { background: #2563eb; color: #fff; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-success { background: #16a34a; color: #fff; }
+.btn-danger { background: #dc2626; color: #fff; }
+.btn-ghost { background: transparent; color: #475569; border: 1px solid #e2e8f0; }
+.btn-ghost:hover { background: #f0f4f9; }
+.btn-sm { padding: 4px 8px; font-size: 11px; }
+
+.field {
+width: 100%;
+padding: 8px 11px;
+border: 1px solid #e2e8f0;
+border-radius: 8px;
+font-size: 13px;
+font-family: inherit;
+}
+.field:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+
+.defectos-table {
+width: 100%;
+border-collapse: collapse;
+font-size: 12px;
+}
+
+.defectos-table th {
+padding: 10px;
+font-size: 11px;
+font-weight: 700;
+background: #f1f5f9;
+border-bottom: 1px solid #e2e8f0;
+text-align: left;
+color: #64748b;
+text-transform: uppercase;
+letter-spacing: .05em;
+}
+
+.defectos-table td {
+padding: 10px;
+border-bottom: 1px solid #e2e8f0;
+}
+
+.defectos-table input[type="number"] {
+width: 70px;
+padding: 6px 8px;
+border: 1px solid #e2e8f0;
+border-radius: 6px;
+font-size: 12px;
+}
+
+.nivel-label {
+display: inline-block;
+padding: 4px 10px;
+border-radius: 4px;
+font-weight: 700;
+font-size: 11px;
+}
+.nivel-premium { background: #fce7f3; color: #be185d; }
+.nivel-standard { background: #fed7aa; color: #b45309; }
+.nivel-laxa { background: #dcfce7; color: #15803d; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+.info-box {
+padding: 12px 14px;
+background: #dbeafe;
+border-left: 4px solid #2563eb;
+border-radius: 6px;
+font-size: 12px;
+color: #1e40af;
+margin-bottom: 12px;
+}
+
+.multiplicador {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 6px 10px;
+background: #f1f5f9;
+border-radius: 6px;
+font-size: 12px;
+font-weight: 700;
+}
+
+.toast {
+position: fixed;
+bottom: 20px;
+right: 20px;
+padding: 12px 16px;
+background: #fff;
+border-left: 4px solid #16a34a;
+border-radius: 6px;
+box-shadow: 0 4px 12px rgba(0,0,0,.1);
+font-size: 13px;
+font-weight: 600;
+animation: slideIn .3s ease;
+z-index: 1000;
+}
+
+@keyframes slideIn {
+from { transform: translateX(400px); opacity: 0; }
+to { transform: translateX(0); opacity: 1; }
+}
+
+.empty-state {
+padding: 40px 24px;
+text-align: center;
+color: #94a3b8;
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+<div>
+<div class="topbar-title">🍇 QC QUALITY v5.1</div>
+<div class="topbar-sub">Tolerancias por Defectos - Calidad, Condición, Pudricción</div>
+</div>
+</header>
+
+<div class="body">
+<aside class="sidebar">
+<button class="nav-btn active" onclick="switchTab('defectos')">📊 Defectos Calidad</button>
+<button class="nav-btn" onclick="switchTab('condicion')">⚠️ Defectos Condición</button>
+<button class="nav-btn" onclick="switchTab('pudricion')">🔴 Pudricción</button>
+<button class="nav-btn" onclick="switchTab('niveles')">📈 Niveles</button>
+</aside>
+
+<main class="main">
+<!-- TAB DEFECTOS CALIDAD -->
+<div id="tab-defectos" class="hidden">
+<div class="card">
+<div class="card-head">
+<div class="card-title">📊 Defectos de Calidad (Gramos)</div>
+<button class="btn btn-primary btn-sm" onclick="addDefect('calidad')">+ Agregar Defecto</button>
+</div>
+<div class="card-body">
+<div class="info-box">⚙️ Ingresa los gramos de tolerancia en nivel Estándar. Premium = 50%, Laxa = 200%</div>
+<table class="defectos-table">
+<thead>
+<tr>
+<th>Nombre Defecto</th>
+<th title="Tolerancia base - Nivel Estándar">Estándar (gr) 100%</th>
+<th title="Premium reduce a la mitad">Premium (gr) 50%</th>
+<th title="Laxa aumenta el doble">Laxa (gr) 200%</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody id="calidad-list"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- TAB DEFECTOS CONDICION -->
+<div id="tab-condicion" class="hidden">
+<div class="card">
+<div class="card-head">
+<div class="card-title">⚠️ Defectos de Condición (Unidades)</div>
+<button class="btn btn-primary btn-sm" onclick="addDefect('condicion')">+ Agregar Defecto</button>
+</div>
+<div class="card-body">
+<div class="info-box">⚙️ Ingresa las unidades de tolerancia en nivel Estándar. Premium = 50%, Laxa = 200%</div>
+<table class="defectos-table">
+<thead>
+<tr>
+<th>Nombre Defecto</th>
+<th title="Tolerancia base - Nivel Estándar">Estándar (u) 100%</th>
+<th title="Premium reduce a la mitad">Premium (u) 50%</th>
+<th title="Laxa aumenta el doble">Laxa (u) 200%</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody id="condicion-list"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- TAB PUDRICION -->
+<div id="tab-pudricion" class="hidden">
+<div class="card">
+<div class="card-head">
+<div class="card-title">🔴 Pudricción (Causal Rechazo Automático)</div>
+<button class="btn btn-primary btn-sm" onclick="addDefect('pudricion')">+ Agregar Defecto</button>
+</div>
+<div class="card-body">
+<div class="info-box" style="background:#fee2e2; border-color:#dc2626; color:#991b1b;">⚠️ Pudricción = RECHAZO INMEDIATO. Ingresa el límite de unidades (generalmente 0)</div>
+<table class="defectos-table">
+<thead>
+<tr>
+<th>Nombre Pudricción</th>
+<th>Límite Máximo (unidades)</th>
+<th>Acción</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody id="pudricion-list"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- TAB NIVELES -->
+<div id="tab-niveles" class="hidden">
+<div class="card">
+<div class="card-head">
+<div class="card-title">📈 Configuración de Multiplicadores</div>
+<button class="btn btn-success btn-sm" onclick="saveMultipliers()">💾 Guardar</button>
+</div>
+<div class="card-body">
+<div class="info-box">Ajusta los multiplicadores de tolerancia para cada nivel. Esto se aplica a TODOS los defectos</div>
+
+<div class="grid-3" style="margin-top: 16px;">
+<div>
+<label style="font-weight: 700; display: block; margin-bottom: 8px;">🎖️ Premium (reducido)</label>
+<div style="display: flex; align-items: center; gap: 8px;">
+<input type="number" id="multPrem" step="0.01" min="0" value="0.5" class="field" style="width: 80px;">
+<span style="font-size: 12px; color: #64748b;">× estándar</span>
+</div>
+<div style="margin-top: 6px; font-size: 11px; color: #94a3b8;">Recomendado: 0.5 (mitad)</div>
+</div>
+
+<div>
+<label style="font-weight: 700; display: block; margin-bottom: 8px;">📊 Estándar (base)</label>
+<div style="display: flex; align-items: center; gap: 8px;">
+<input type="number" id="multStd" step="0.01" min="0" value="1.0" class="field" style="width: 80px;">
+<span style="font-size: 12px; color: #64748b;">× base</span>
+</div>
+<div style="margin-top: 6px; font-size: 11px; color: #94a3b8;">Siempre 1.0 (referencia)</div>
+</div>
+
+<div>
+<label style="font-weight: 700; display: block; margin-bottom: 8px;">📈 Laxa (flexible)</label>
+<div style="display: flex; align-items: center; gap: 8px;">
+<input type="number" id="multLax" step="0.01" min="0" value="2.0" class="field" style="width: 80px;">
+<span style="font-size: 12px; color: #64748b;">× estándar</span>
+</div>
+<div style="margin-top: 6px; font-size: 11px; color: #94a3b8;">Recomendado: 2.0 (doble)</div>
+</div>
+</div>
+
+<div style="margin-top: 20px; padding: 14px; background: #f0fdf4; border-radius: 8px; border-left: 4px solid #16a34a;">
+<strong style="font-size: 13px; color: #15803d;">📐 Fórmula aplicada:</strong>
+<div style="font-size: 12px; color: #166534; margin-top: 6px;">
+Premium = Estándar × <span id="prevMult" style="color: #dc2626; font-weight: 700;">0.50</span>
+
+Estándar = Valor ingresado × 1.00
+
+Laxa = Estándar × <span id="laxMult" style="color: #16a34a; font-weight: 700;">2.00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+<script>
+const state = {
+defectos: { calidad: [], condicion: [], pudricion: [] },
+multipliers: { premium: 0.5, standard: 1.0, laxa: 2.0 }
+};
+
+// Valores por defecto para prueba
+state.defectos.calidad = [
+{ id: 'c1', nombre: 'Bajo Calibre', standard: 10 },
+{ id: 'c2', nombre: 'Fuera de Color', standard: 10 },
+{ id: 'c3', nombre: 'Deformes', standard: 5 },
+{ id: 'c4', nombre: 'Quemados Sol', standard: 0 }
+];
+
+state.defectos.condicion = [
+{ id: 'd1', nombre: 'Acuosas', standard: 2 },
+{ id: 'd2', nombre: 'Reventadas', standard: 1 },
+{ id: 'd3', nombre: 'Machucones', standard: 3 }
+];
+
+state.defectos.pudricion = [
+{ id: 'p1', nombre: 'Pudricción Ácida', limite: 0 },
+{ id: 'p2', nombre: 'Piel Suelta', limite: 0 },
+{ id: 'p3', nombre: 'Botrytis', limite: 0 }
+];
+
+function switchTab(tab) {
+document.querySelectorAll('[id^="tab-"]').forEach(el => el.classList.add('hidden'));
+document.getElementById('tab-' + tab).classList.remove('hidden');
+document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+event.target.classList.add('active');
+
+if (tab === 'defectos') renderCalidad();
+else if (tab === 'condicion') renderCondicion();
+else if (tab === 'pudricion') renderPudricion();
+}
+
+function renderCalidad() {
+const html = state.defectos.calidad.map((d, i) => `
+<tr>
+<td><input type="text" class="field" value="${d.nombre}" onchange="state.defectos.calidad[${i}].nombre=this.value; save();"></td>
+<td><input type="number" class="field" value="${d.standard}" step="0.1" onchange="state.defectos.calidad[${i}].standard=parseFloat(this.value); save(); renderCalidad();"></td>
+<td style="color: #be185d; font-weight: 700;">${(d.standard * state.multipliers.premium).toFixed(1)}</td>
+<td style="color: #15803d; font-weight: 700;">${(d.standard * state.multipliers.laxa).toFixed(1)}</td>
+<td><button class="btn btn-danger btn-sm" onclick="state.defectos.calidad.splice(${i},1); save(); renderCalidad();">×</button></td>
+</tr>
+`).join('');
+document.getElementById('calidad-list').innerHTML = html || '<tr><td colspan="5" style="text-align:center; padding: 20px; color: #94a3b8;">Sin defectos registrados</td></tr>';
+}
+
+function renderCondicion() {
+const html = state.defectos.condicion.map((d, i) => `
+<tr>
+<td><input type="text" class="field" value="${d.nombre}" onchange="state.defectos.condicion[${i}].nombre=this.value; save();"></td>
+<td><input type="number" class="field" value="${d.standard}" step="0.1" onchange="state.defectos.condicion[${i}].standard=parseFloat(this.value); save(); renderCondicion();"></td>
+<td style="color: #be185d; font-weight: 700;">${(d.standard * state.multipliers.premium).toFixed(1)}</td>
+<td style="color: #15803d; font-weight: 700;">${(d.standard * state.multipliers.laxa).toFixed(1)}</td>
+<td><button class="btn btn-danger btn-sm" onclick="state.defectos.condicion.splice(${i},1); save(); renderCondicion();">×</button></td>
+</tr>
+`).join('');
+document.getElementById('condicion-list').innerHTML = html || '<tr><td colspan="5" style="text-align:center; padding: 20px; color: #94a3b8;">Sin defectos registrados</td></tr>';
+}
+
+function renderPudricion() {
+const html = state.defectos.pudricion.map((d, i) => `
+<tr>
+<td><input type="text" class="field" value="${d.nombre}" onchange="state.defectos.pudricion[${i}].nombre=this.value; save();"></td>
+<td><input type="number" class="field" value="${d.limite}" step="1" onchange="state.defectos.pudricion[${i}].limite=parseInt(this.value); save();"></td>
+<td><span style="padding: 4px 8px; background: #fee2e2; color: #991b1b; border-radius: 4px; font-size: 11px; font-weight: 700;">RECHAZO</span></td>
+<td><button class="btn btn-danger btn-sm" onclick="state.defectos.pudricion.splice(${i},1); save(); renderPudricion();">×</button></td>
+</tr>
+`).join('');
+document.getElementById('pudricion-list').innerHTML = html || '<tr><td colspan="4" style="text-align:center; padding: 20px; color: #94a3b8;">Sin pudricción registrada</td></tr>';
+}
+
+function addDefect(type) {
+const defect = { id: 'd' + Date.now(), nombre: 'Nuevo Defecto', standard: 5 };
+state.defectos[type].push(defect);
+save();
+if (type === 'calidad') renderCalidad();
+else if (type === 'condicion') renderCondicion();
+else renderPudricion();
+}
+
+function saveMultipliers() {
+state.multipliers.premium = parseFloat(document.getElementById('multPrem').value);
+state.multipliers.standard = parseFloat(document.getElementById('multStd').value);
+state.multipliers.laxa = parseFloat(document.getElementById('multLax').value);
+save();
+renderCalidad();
+renderCondicion();
+toast('✅ Multiplicadores guardados');
+}
+
+function save() {
+localStorage.setItem('qc-v5.1', JSON.stringify(state));
+}
+
+function load() {
+const saved = localStorage.getItem('qc-v5.1');
+if (saved) Object.assign(state, JSON.parse(saved));
+renderCalidad();
+document.getElementById('multPrem').value = state.multipliers.premium;
+document.getElementById('multStd').value = state.multipliers.standard;
+document.getElementById('multLax').value = state.multipliers.laxa;
+updateMultiplerDisplay();
+}
+
+function updateMultiplerDisplay() {
+document.getElementById('prevMult').textContent = state.multipliers.premium.toFixed(2);
+document.getElementById('laxMult').textContent = state.multipliers.laxa.toFixed(2);
+}
+
+function toast(msg) {
+const t = document.createElement('div');
+t.className = 'toast';
+t.textContent = msg;
+document.body.appendChild(t);
+setTimeout(() => {
+t.style.animation = 'slideIn .3s ease reverse';
+setTimeout(() => t.remove(), 300);
+}, 2500);
+}
+
+// Init
+document.querySelectorAll('[id^="tab-"]').forEach((el, i) => {
+if (i > 0) el.classList.add('hidden');
+});
+load();
+updateMultiplerDisplay();
+</script>
+</body>
+</html>
